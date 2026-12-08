@@ -27,6 +27,7 @@ const Navbar: React.FC = () => {
     { name: 'Startseite', path: NavigationLinks.HOME },
     { name: '3D-Zaunplaner', path: '/zaun-konfigurator', isNew: true },
     { name: 'Leistungen', path: NavigationLinks.SERVICES },
+    { name: 'Standorte', path: NavigationLinks.LOCATIONS },
     { name: 'Projekte', path: NavigationLinks.PROJECTS },
     { name: 'Galerie', path: NavigationLinks.GALLERY },
     { name: 'Über Uns', path: NavigationLinks.ABOUT },
@@ -49,7 +50,7 @@ const Navbar: React.FC = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-7">
+            <div className="hidden md:flex items-center space-x-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}

@@ -105,9 +105,6 @@ export const GardenerSchema: React.FC = () => {
         "url": "https://luan-allround-service.de/",
         "telephone": "+4917647999118",
         "email": "luanallroundservice@gmail.com",
-        "priceRange": "€€",
-        "paymentAccepted": "Bar, Überweisung, EC-Karte",
-        "currenciesAccepted": "EUR"
     };
 
     return (

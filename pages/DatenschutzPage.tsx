@@ -6,8 +6,8 @@ const DatenschutzPage: React.FC = () => {
         <div className="pt-24 pb-16 min-h-screen bg-stone-50">
             <SEOHead
                 title="Datenschutzerklärung | Luan Allround Service"
-                description="Datenschutzerklärung von Luan Allround Service."
-                noindex={true}
+                description="Datenschutzerklärung von Luan Allround Service, Kuppenheim. Informationen zur Verarbeitung personenbezogener Daten auf dieser Website."
+                canonical="https://luan-allround-service.de/datenschutz"
             />
             <div className="container mx-auto px-4 max-w-4xl">
                 <h1 className="text-3xl md:text-5xl font-serif text-earth-900 mb-8">Datenschutzerklärung</h1>

@@ -36,10 +36,11 @@ export interface BlogPost {
 
 export enum NavigationLinks {
   HOME = '/',
-  SERVICES = '/services',
-  PROJECTS = '/projects', // Gallery
-  GALLERY = '/gallery',
+  SERVICES = '/leistungen',
+  PROJECTS = '/projekte',
+  GALLERY = '/galerie',
   BLOG = '/blog',
-  ABOUT = '/about',
-  CONTACT = '/contact',
+  ABOUT = '/ueber-uns',
+  CONTACT = '/kontakt',
+  LOCATIONS = '/standorte',
 }

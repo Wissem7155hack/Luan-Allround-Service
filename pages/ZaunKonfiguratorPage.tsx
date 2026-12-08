@@ -11,9 +11,13 @@ const ZaunKonfiguratorPage: React.FC = () => {
         <SEOHead
           title="3D Zaunkonfigurator Kuppenheim & Rastatt | Luan Allround Service"
           description="Planen Sie Ihren Doppelstabmattenzaun online in 3D: Maße, Farben (Anthrazit, Moosgrün, Verzinkt), Gartentore & Sichtschutzstreifen konfigurieren. Kostenloses Aufmaß vor Ort in Kuppenheim & Rastatt!"
-          keywords="3D Zaunkonfigurator, Zaunplaner online, Doppelstabmattenzaun konfigurieren, Zaunbau Kuppenheim, Zaun Rastatt, Zaunbauer in der Nähe, Zaunbau Kosten"
+          keywords="3D Zaunkonfigurator, Zaunplaner online, Doppelstabmattenzaun konfigurieren, Zaunbau Kuppenheim, Zaun Rastatt, Zaunbauer in der Nähe"
           canonical="https://luan-allround-service.de/zaun-konfigurator"
         />
+
+        <h1 className="sr-only">
+         3D-Zaunkonfigurator für Doppelstabmattenzäune in Kuppenheim und Rastatt
+        </h1>
 
           {/* Top Header Bar */}
           {!isFullscreen && (

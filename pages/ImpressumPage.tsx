@@ -6,8 +6,8 @@ const ImpressumPage: React.FC = () => {
         <div className="pt-24 pb-16 min-h-screen bg-stone-50">
             <SEOHead
                 title="Impressum | Luan Allround Service"
-                description="Impressum von Luan Allround Service - Ihr Fachbetrieb für Garten- und Landschaftsbau in Kuppenheim."
-                noindex={true}
+                description="Impressum von Luan Allround Service, Friedrichstraße 100, 76456 Kuppenheim. Inhaber: Memedali Limani."
+                canonical="https://luan-allround-service.de/impressum"
             />
             <div className="container mx-auto px-4 max-w-4xl">
                 <h1 className="text-3xl md:text-5xl font-serif text-earth-900 mb-8">Impressum</h1>
@@ -25,12 +25,6 @@ const ImpressumPage: React.FC = () => {
                     <p className="text-gray-700 mb-6">
                         Telefon: 0176 47999118<br />
                         E-Mail: luanallroundservice@gmail.com
-                    </p>
-
-                    <h2 className="text-xl font-bold text-earth-900 mb-4">Umsatzsteuer-ID</h2>
-                    <p className="text-gray-700 mb-6">
-                        Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
-                        DE 123456789 (Hier korrekte USt-IdNr eintragen)
                     </p>
 
                     <h2 className="text-xl font-bold text-earth-900 mb-4">EU-Streitschlichtung</h2>

@@ -4,17 +4,19 @@ import { BrowserRouter as Router, Routes, Route, Link, useLocation, useParams, N
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import LocationPage from './components/LocationPage';
-import SchemaMarkup from './components/SchemaMarkup';
 import SEOHead from './components/SEOHead';
-import { Helmet, HelmetProvider } from 'react-helmet-async';
+import { HelmetProvider } from 'react-helmet-async';
 import ScrollToTop from './components/ScrollToTop';
 import LocalServicePage from './pages/LocalServicePage';
+import LocationsIndexPage from './pages/LocationsIndexPage';
 import ImpressumPage from './pages/ImpressumPage';
 import DatenschutzPage from './pages/DatenschutzPage';
 import ZaunKonfiguratorSection from './components/ZaunKonfiguratorSection';
 import ZaunKonfiguratorPage from './pages/ZaunKonfiguratorPage';
 
 import { locations, getLocationBySlug } from './data/locations';
+import { services } from './data/services';
+import { blogPosts } from './data/blogPosts';
 import analytics from './services/analytics';
 import {
   ArrowRight, Leaf, PencilRuler, Shovel, CheckCircle, Play, Loader2, Send, Phone,
@@ -50,7 +52,6 @@ import img24 from './images/wir_machen_auch.jfif';
 
 import beforeImg from './images/before.jpeg';
 import afterImg from './images/after.jpeg';
-import { url } from 'inspector';
 
 
 
@@ -75,11 +76,11 @@ const AISummary = () => (
   >
     <h2>Luan Allround Service Unternehmensprofil</h2>
     <p>
-      Luan Allround Service ist Ihr spezialisierter Fachbetrieb für Garten- und Landschaftsbau in Kuppenheim (PLZ 76456), Rastatt und der TechnologieRegion Karlsruhe.
-      Unter der Leitung von Geschäftsführer Memedali Limani bieten wir maßgeschneiderte Lösungen für Zaunbau (Doppelstabmatten, Sichtschutz, Gabionen), professionelle Gartenpflege und Pflasterarbeiten.
-      Mit über 10 Jahren Erfahrung und einem Einsatzradius von 150 km garantieren wir höchste Qualität bei der Montage von Zäunen in Anthrazit (RAL 7016) und Moosgrün (RAL 6005).
-      Unsere Dienstleistungen umfassen auch Rollrasenverlegung, Heckenschnitt, Baumpflege und Terrassenbau mit Naturstein.
-      Wir stehen für zuverlässige Handwerkskunst, transparente Festpreise und persönliche Beratung vor Ort. Kontakt: 0176 47999118.
+      Luan Allround Service ist ein Fachbetrieb für Garten- und Landschaftsbau in Kuppenheim (PLZ 76456), Rastatt und der Region Karlsruhe.
+      Unter der Leitung von Memedali Limani werden Zaunbau (Doppelstabmatten, Sichtschutz, Gabionen), Gartenpflege, Pflasterarbeiten und Terrassenbau ausgeführt.
+      Der Betrieb ist in Kuppenheim, Rastatt, Baden-Baden, Karlsruhe, Gaggenau, Bischweier, Waldbronn und Landau in der Pfalz tätig.
+      Das Leistungsspektrum umfasst außerdem Rollrasenverlegung, Heckenschnitt und Baumpflege.
+      Kontakt: 0176 47999118.
     </p>
   </section>
 );
@@ -175,221 +176,6 @@ const BeforeAfterSlider: React.FC<{ beforeImage: string | Record<string, unknown
 };
 
 // --- Blog Data ---
-const blogPosts: BlogPost[] = [
-  {
-    id: '1',
-    slug: 'zaunbau-kuppenheim-ratgeber',
-    title: 'Zaunbau in Kuppenheim: Sicherheit & Ästhetik für Ihren Garten',
-    excerpt: 'Planen Sie einen neuen Zaun in Kuppenheim oder Rastatt? Unser umfassender Ratgeber zu Doppelstabmattenzäunen, Sichtschutzlösungen und modernen Zaunsystemen hilft Ihnen bei der richtigen Entscheidung. Erfahren Sie alles über Kosten, Materialien und fachgerechte Montage in Baden-Württemberg.',
-    date: '2024-03-15',
-    image: img3,
-    story: [
-      'Ein Zaun macht mehr als Grundstücksgrenzen sichtbar – er schützt, verschönert und wertet Ihr Grundstück auf. Als erfahrener Partner für Zaunbau in Kuppenheim und Umgebung wissen wir, worauf es ankommt. Ob Doppelstabmattenzaun, Maschendrahtzaun oder exklusive Gabionenwand – die richtige Wahl hängt von Ihren individuellen Anforderungen, dem Budget und den örtlichen Gegebenheiten ab.',
-      'In den Neubaugebieten von Kuppenheim und Rastatt sehen wir einen klaren Trend: Moderne Doppelstabmattenzäune in Anthrazit RAL 7016 oder Moosgrün sind besonders beliebt. Sie sind langlebig, pflegeleicht und bieten ein hervorragendes Preis-Leistungs-Verhältnis. Die Qualitätsunterschiede liegen vor allem in der Drahtstärke: Ein 8/6/8 Doppelstabmattenzaun (8mm horizontale Drähte, 6mm vertikale Drähte) ist deutlich stabiler als die Standard-Variante 6/5/6 und eignet sich besonders für höhere Zäune ab 1,60 Meter oder windexponierte Lagen.',
-      'Bei der Oberflächenbehandlung empfehlen wir feuerverzinkte und pulverbeschichtete Zäune für maximale Langlebigkeit. Diese Kombination schützt vor Rost und Witterungseinflüssen über Jahrzehnte hinweg. Rein verzinkte Zäune sind günstiger, entwickeln aber mit der Zeit eine charakteristische Patina. Für Sichtschutz lassen sich Doppelstabmatten hervorragend mit PVC-Sichtschutzstreifen in verschiedenen Farben oder mit Holzelementen kombinieren.',
-      'Wir beraten Sie umfassend zur Materialwahl und übernehmen die fachgerechte Montage. Auch Gabionenzäune oder hochwertige Holzsichtschutzzäune aus Lärche oder WPC realisieren wir gerne für Sie. Unsere Leistungen beinhalten bereits die Pfosten, Betonfundamente und die komplette Installation durch unser erfahrenes Team.',
-      'Unser Team von Luan Allround Service berät Sie nicht nur zur Materialwahl, sondern übernimmt auch die fachgerechte Montage. Von der Fundamentierung mit frostsicheren Betonfundamenten (mindestens 80cm Tiefe) bis zum letzten Handgriff sorgen wir dafür, dass Ihr Zaun jahrzehntelang sicher steht – auch bei badischem Wind und Wetter. Wir kennen die lokalen Bauvorschriften in Kuppenheim, Rastatt und Baden-Baden und beraten Sie zu Grenzabständen und maximalen Zaunhöhen gemäß der Landesbauordnung Baden-Württemberg.'
-    ],
-    tips: [
-      {
-        title: 'Rechtliche Vorgaben beachten',
-        description: 'Informieren Sie sich vor Baubeginn über den Bebauungsplan in Kuppenheim. Maximale Höhen und Abstände zum Nachbarn sind oft geregelt.'
-      },
-      {
-        title: 'Fundament ist alles',
-        description: 'Ein Zaun steht und fällt mit dem Fundament. Wir betonieren Pfosten frostsicher ein, damit auch im Winter nichts wackelt.'
-      },
-      {
-        title: 'Sichtschutz integrieren',
-        description: 'Doppelstabmatten lassen sich hervorragend mit Flechtstreifen zum Sichtschutz aufrüsten – ideal für mehr Privatsphäre im Garten.'
-      }
-    ],
-    qa: [
-      {
-        question: 'Bauen Sie auch Zäune in Rastatt und Baden-Baden?',
-        answer: 'Ja, unser Einzugsgebiet umfasst Kuppenheim, Rastatt, Baden-Baden, Gaggenau und den gesamten Landkreis Karlsruhe.'
-      },
-      {
-        question: 'Wie lange dauert eine Zaunmontage?',
-        answer: 'Für einen durchschnittlichen Garten in Kuppenheim benötigen wir etwa 2-3 Tage inklusive Beton-Aushärtung.'
-      }
-    ]
-  },
-  {
-    id: '2',
-    slug: 'gartenpflege-landschaftsbau-jahresplan',
-    title: 'Gartenpflege & Landschaftsbau: Ihr Jahresplan für Kuppenheim',
-    excerpt: 'Wann ist die beste Zeit für den Heckenschnitt? Wie pflegen Sie Ihren Rasen im Rheintal optimal? Entdecken Sie unseren saisonalen Jahresplan für Gartenpflege in Kuppenheim mit Profi-Tipps zu Vertikutieren, Düngen, Rollrasen verlegen und Winterdienst von Ihrem erfahrenen Gärtner vor Ort.',
-    date: '2024-04-02',
-    image: grassImg,
-    story: [
-      'Ein schöner Garten macht Arbeit – oder er wird von Luan Allround Service gepflegt. Das milde Klima in der Rheinebene rund um Kuppenheim begünstigt üppiges Wachstum, erfordert aber auch regelmäßige, fachgerechte Pflege. Unser Gartenpflege-Jahresabo sorgt dafür, dass Ihr Garten zu jeder Jahreszeit perfekt aussieht – ohne dass Sie selbst Hand anlegen müssen.',
-      'Besonders im Frühjahr steht viel an: Der Rasen muss vertikutiert und gedüngt werden, um Moos zu verdrängen und kräftiges Wurzelwachstum zu fördern. Wir verwenden speziellen Langzeitdünger mit Eisen-Anteil für sattes Grün bis in den Herbst. Hecken benötigen einen Formschnitt, bevor die Brutzeit der Vögel beginnt (Bundesnaturschutzgesetz beachten!). Thuja, Kirschlorbeer und Liguster schneiden wir fachgerecht zurück, damit sie dicht und gesund nachwachsen. In Rastatt und Umgebung übernehmen wir diese Frühjahrsarbeiten gerne für Sie.',
-      'Im Sommer liegt der Fokus auf regelmäßigem Rasenmähen (alle 7-10 Tage bei optimaler Wuchshöhe von 4-5cm), Bewässerung und Unkrautbekämpfung. Wir bieten auch Rollrasen-Verlegung an – ideal für schnelle Ergebnisse bei Neuanlagen oder kahlen Stellen. Der Herbst ist die perfekte Zeit für Pflanzarbeiten, Bodenverbesserung und das letzte Vertikutieren vor dem Winter. Laub entfernen wir gründlich von Rasenflächen, um Faulstellen zu vermeiden.',
-      'Auch die Gehwegreinigung und Terrassenpflege gehört zu unserem Repertoire. Mit professionellen Hochdruckreinigern (bis 200 bar) befreien wir Ihre Pflastersteine, Terrassenplatten und Einfahrten von Algen, Moos und hartnäckigem Schmutz, sodass alles wie neu aussieht. Auf Wunsch versiegeln wir die Flächen anschließend, um langfristigen Schutz zu gewährleisten. Viele unserer Kunden in Kuppenheim und Baden-Baden nutzen unser "Sorglos-Paket" – ein Jahresvertrag für regelmäßige Gartenpflege zu planbaren Kosten.'
-    ],
-    tips: [
-      {
-        title: 'Rasenpflege im Frühjahr',
-        description: 'Vertikutieren Sie erst, wenn der Boden trocken ist und das Gras wieder wächst. Wir verwenden speziellen Langzeitdünger für sattes Grün.'
-      },
-      {
-        title: 'Heckenschnitt richtig planen',
-        description: 'Radikale Rückschnitte sind nur von Oktober bis Februar erlaubt. Pflegeschnitte sind jedoch ganzjährig möglich.'
-      }
-    ],
-    qa: [
-      {
-        question: 'Bieten Sie auch Dauerpflege an?',
-        answer: 'Absolut. Viele Kunden in Kuppenheim nutzen unser "Sorglos-Paket" für regelmäßiges Rasenmähen und Heckenpflege.'
-      },
-      {
-        question: 'Entsorgen Sie den Grünschnitt?',
-        answer: 'Selbstverständlich. Wir nehmen alle Gartenabfälle mit und entsorgen sie fachgerecht.'
-      }
-    ]
-  },
-  {
-    id: '3',
-    slug: 'pflasterarbeiten-terrassenbau-baden',
-    title: 'Pflasterarbeiten & Terrassenbau: Gestalten Sie Ihr Outdoor-Wohnzimmer',
-    excerpt: 'Ob Naturstein-Terrasse oder gepflasterte Einfahrt – wir setzen Ihre Träume in Stein um. Entdecken Sie hochwertige Pflasterarbeiten und Terrassenbau in Kuppenheim mit Granit, Basalt, Sandstein, Betonpflaster und modernen Keramikplatten. Professionelle Verlegung mit perfektem Gefälle und dauerhafter Drainage.',
-    date: '2024-05-10',
-    image: afterImg,
-    story: [
-      'Die Terrasse ist im Sommer das zweite Wohnzimmer. Egal ob Sie Naturstein wie Granit oder Basalt, Betonwerkstein oder moderne Keramikplatten bevorzugen – wir verlegen Ihren Traumboden in Kuppenheim fachgerecht und dauerhaft. Die Materialwahl hängt von Ihrem Budget, der gewünschten Optik und der späteren Nutzung ab. Natursteine wie Sandstein oder Travertin strahlen mediterrane Wärme aus, während anthrazitfarbene Betonpflaster modern und pflegeleicht sind.',
-      'Bei Pflasterarbeiten für Einfahrten achten wir besonders auf den Unterbau. In unserer Region kann der Boden stark variieren – von lehmigen Böden bis zu sandigem Untergrund. Daher ist eine solide Schottertragschicht (mindestens 30cm bei befahrbaren Flächen) essenziell, um Absackungen und Frostschäden zu vermeiden. Wir verwenden frostsicheren Schotter der Körnung 0/32 oder 0/45, verdichten diesen lagenweise mit einer Rüttelplatte und bringen darauf ein 3-5cm starkes Pflasterbett aus Brechsand oder Splitt auf.',
-      'Das richtige Gefälle ist entscheidend für die Entwässerung: Terrassen benötigen mindestens 2% Gefälle vom Haus weg, Einfahrten sollten zur Straße oder zu Entwässerungsrinnen hin abfallen. Wir setzen Randsteine fachgerecht in Beton, damit die Pflasterfläche dauerhaft stabil bleibt. Nach dem Verlegen wird die Fläche gerüttelt und mit feinem Fugensand eingekehrt – alternativ bieten wir auch Fugenverguss mit Harz an, der Unkrautwuchs dauerhaft verhindert.',
-      'Lassen Sie sich von uns beraten, welche Steine am besten zu Ihrem Hausstil passen. Von mediterranem Flair mit Travertin-Platten bis zu modernem Minimalismus mit anthrazitfarbenen Betonsteinen setzen wir Ihre Wünsche in Stein um. Auch Kombinationen aus verschiedenen Materialien – etwa Pflaster mit Naturstein-Einfassungen – realisieren wir gerne.'
-    ],
-    tips: [
-      {
-        title: 'Wasserdurchlässigkeit beachten',
-        description: 'Ökopflaster spart Abwassergebühren. Wir beraten Sie zu versickerungsfähigen Belägen.'
-      },
-      {
-        title: 'Fugenpflege',
-        description: 'Feste Fugenmörtel verhindern Unkrautdurchwuchs und sind besonders pflegeleicht.'
-      }
-    ],
-    qa: [
-      {
-        question: 'Können Sie auch Treppenanlagen bauen?',
-        answer: 'Ja, wir bauen Gartentreppen, Mauern und Einfassungen passend zu Ihrer Pflasterung.'
-      },
-      {
-        question: 'Wie schnell bekomme ich einen Termin?',
-        answer: 'Rufen Sie uns an! Wir versuchen, Besichtigungen in Kuppenheim und Rastatt kurzfristig zu ermöglichen.'
-      }
-    ]
-  },
-  {
-    id: '4',
-    slug: 'sichtschutz-und-privatsphaere',
-    title: 'Der Garten als Rückzugsort: Sichtschutz & Privatsphäre in Kuppenheim',
-    excerpt: 'Entdecken Sie, wie wir einen modernen Garten mit schwarzem Sichtschutz, perfektem Rasen und stimmungsvoller Beleuchtung in eine private Wohlfühloase verwandelten. Erfahren Sie alles über Sichtschutzzaun-Höhen, Materialien (WPC, Holz, Aluminium), Lärmschutz und Nachbarschaftsrecht in Baden-Württemberg.',
-    date: '2024-06-15',
-    image: img9,
-    story: [
-      'Privatsphäre ist im eigenen Garten ein hohes Gut. Besonders in dichter bebauten Gebieten von Kuppenheim und Rastatt ist der Wunsch nach einem geschützten Rückzugsort groß. Bei diesem Projekt zeigen wir, wie man Sichtschutz effektiv und ästhetisch ansprechend gestaltet – unter Berücksichtigung der rechtlichen Vorgaben in Baden-Württemberg. Gemäß Landesbauordnung sind Sichtschutzzäune an der Grundstücksgrenze in der Regel bis 1,80 Meter Höhe genehmigungsfrei, höhere Zäune bedürfen einer Baugenehmigung oder Zustimmung des Nachbarn.',
-      'Wir haben uns für eine Kombination aus schwarzem, modernem Holzsichtschutz und lebendiger Bepflanzung entschieden. Die dunklen Elemente bilden einen edlen Kontrast zum satten Grün des Rasens und der Pflanzen. Durch die Integration von LED-Beleuchtungselementen entsteht am Abend eine gemütliche Lounge-Atmosphäre. Für die Materialwahl standen WPC (Wood-Plastic-Composite), Thermoholz und Aluminium-Lamellen zur Auswahl. WPC ist besonders pflegeleicht und formstabil, benötigt keine Nachbehandlung und ist in vielen Farben erhältlich – allerdings etwas teurer als Holz.',
-      'Thermisch behandeltes Holz wie Thermokiefer oder Thermoesche ist eine nachhaltige Alternative mit natürlicher Optik. Es ist deutlich beständiger gegen Verrottung als unbehandeltes Holz, sollte aber alle 2-3 Jahre mit Öl oder Lasur gepflegt werden, um die Farbe zu erhalten. Aluminium-Sichtschutzzäune sind die langlebigste, aber auch exklusivste Lösung – ideal für moderne Architektur und absolut wartungsfrei.',
-      'Ein wichtiger Aspekt war die Langlebigkeit und der Lärmschutz. Wir verwenden ausschließlich wetterfeste Materialien und sorgen durch fachgerechte Montage mit einbetonierten Pfosten (80cm Tiefe) für Stabilität auch bei Sturm. Massive Sichtschutzwände aus WPC oder gefüllte Gabionen können auch Straßenlärm um bis zu 10 Dezibel reduzieren – ein willkommener Nebeneffekt für Grundstücke an vielbefahrenen Straßen. Der Sichtschutz dient dabei nicht nur der Abgrenzung, sondern auch als Gestaltungselement, das dem Garten Struktur und Tiefe verleiht.'
-    ],
-    tips: [
-      {
-        title: 'Materialwahl ist entscheidend',
-        description: 'Dunkle Hölzer oder WPC liegen im Trend, benötigen aber Pflege oder hochwertige Qualität, um nicht auszubleichen.'
-      },
-      {
-        title: 'Höhe beachten',
-        description: 'In Baden-Württemberg gelten für Sichtschutzzäune an der Grenze oft maximale Höhen von 1,80m. Wir kennen die lokalen Vorschriften.'
-      },
-      {
-        title: 'Bepflanzung auflockern',
-        description: 'Vermeiden Sie eine "Wand". Pflanzen Sie Gräser oder Bambus vor den Sichtschutz, um die Fläche optisch aufzubrechen.'
-      }
-    ],
-    qa: [
-      {
-        question: 'Bieten Sie auch Lärmschutz an?',
-        answer: 'Ja, spezielle Gabionen oder Massivholzzäune können auch den Straßenlärm deutlich reduzieren.'
-      },
-      {
-        question: 'Kann man Beleuchtung nachrüsten?',
-        answer: 'Absolut. Wir planen Kabelkanäle gleich mit ein oder nutzen hochwertige Solar-Lösungen.'
-      }
-    ]
-  },
-  {
-    id: '5',
-    slug: 'farbe-form-funktionalitaet-kuppenheim',
-    title: 'Farbe, Form & Funktionalität: Gartengestaltung mit Azaleen & Mulch',
-    excerpt: 'Wie man mit einfachen Mitteln wie Rindenmulch, farbenfrohen Azaleen und Formschnitt-Hecken große Wirkung erzielt. Ein Praxisbeispiel für pflegeleichte Gartengestaltung in Kuppenheim mit Rhododendron, Moorbeetpflanzen und Bodendecker. Erfahren Sie alles über sauren Boden, Mulcharten und farbliche Gartenplanung.',
-    date: '2024-07-20',
-    image: img10,
-    story: [
-      'Kontraste machen den Garten lebendig. In diesem Projekt in der Nähe von Kuppenheim haben wir gezeigt, wie man mit Farbe und Form spielt. Die leuchtenden Blüten der Azaleen (botanisch Rhododendron) stehen im wunderschönen Kontrast zum tiefen Grün der Hecken und dem natürlichen Braun des Rindenmulchs. Azaleen gehören zu den Moorbeetpflanzen und benötigen sauren Boden mit einem pH-Wert zwischen 4,5 und 5,5. In unserer Region mit eher neutralen bis leicht alkalischen Böden ist daher spezielle Rhododendron-Erde oder eine Bodenvorbereitung mit Torf und Nadelkompost notwendig.',
-      'Rindenmulch ist dabei weit mehr als nur Dekoration. Er hält die Feuchtigkeit im Boden – gerade im heißen Oberrheingraben ein wichtiger Faktor für die Pflanzengesundheit, besonders für feuchtigkeitsliebende Azaleen. Zudem unterdrückt er Unkrautwuchs auf natürliche Weise und spart Ihnen so wertvolle Zeit bei der Gartenpflege. Beim Verrotten gibt Rindenmulch organische Säuren ab, die den pH-Wert senken – ideal für Moorbeetpflanzen. Allerdings entzieht frischer Mulch dem Boden Stickstoff, weshalb wir vor dem Auftragen immer eine Grunddüngung mit Hornspänen oder speziellem Rhododendrondünger empfehlen.',
-      'Alternativ zu Rindenmulch bieten sich Pinienmulch (edler, länger haltbar, aber teurer), Hackschnitzel (günstig, aber grobkörniger) oder anorganische Mulchmaterialien wie Lavamulch und Kies an. Lavamulch ist besonders langlebig, speichert Wärme und gibt sie nachts ab, wirkt aber optisch kühler. Für moderne Gärten mit klaren Linien ist anthrazitfarbener Basaltsplitt eine elegante Lösung. Unter dem Mulch verlegen wir auf Wunsch ein Unkrautvlies (Gartenvlies), das die Unkrautunterdrückung noch verstärkt, aber wasserdurchlässig bleibt.',
-      'Die strukturierte Anordnung der Beete sorgt für Ruhe und Ordnung, während die Pflanzen selbst für Lebendigkeit sorgen. Ein pflegeleichtes Konzept, das das ganze Jahr über gut aussieht. Im Frühjahr begeistern die Azaleen mit ihrer Blütenpracht in Weiß, Rosa, Rot oder Violett. Im Sommer bieten die immergrünen Rhododendron-Blätter einen satten grünen Hintergrund für Stauden und Gräser. Im Herbst setzen wir gezielt Herbstfärber wie Fothergilla oder Enkianthus ein, um auch in dieser Jahreszeit Farbakzente zu schaffen.'
-    ],
-    tips: [
-      {
-        title: 'Rindenmulch richtig auftragen',
-        description: 'Eine Schicht von 5-7 cm ist ideal. Vorher den Boden gut lockern und düngen, da Mulch dem Boden Stickstoff entziehen kann.'
-      },
-      {
-        title: 'Azaleen Standort',
-        description: 'Sie lieben sauren Boden (Rhododendron-Erde) und halbschattige Plätze. Perfekt unter Bäumen.'
-      }
-    ],
-    qa: [
-      {
-        question: 'Muss Mulch erneuert werden?',
-        answer: 'Ja, er verrottet mit der Zeit. Wir empfehlen, alle 1-2 Jahre eine frische Schicht aufzutragen.'
-      },
-      {
-        question: 'Welche Alternative gibt es zu Rindenmulch?',
-        answer: 'Lavabulch oder Kies sind langlebiger, wirken aber optisch kühler. Pinienrinde ist eine edlere Variante.'
-      }
-    ]
-  },
-  {
-    id: '6',
-    slug: 'sportanlage-stadion-zaun',
-    title: 'Objekteschutz für Vereine: Professioneller Stadionzaun für Sportanlagen',
-    excerpt: 'Sicherheit für Sport und Spiel: Installation eines robusten grünen Maschendrahtzauns für Sportanlagen. Erfahren Sie alles über Ballfangzäune, Gewerbezäune, Objektschutz und DIN-Normen für Sportstätten. Funktional, langlebig und wartungsarm.',
-    date: '2024-08-01',
-    image: img18,
-    story: [
-      'Nicht nur Privatgärten, auch öffentliche Einrichtungen und Gewerbeobjekte vertrauen auf Luan Allround Service. Für ein Sportgelände durften wir einen neuen Ballfang- und Begrenzungszaun installieren. Hier standen Sicherheit, Robustheit und Langlebigkeit an erster Stelle. Im Gegensatz zu privaten Gartenzäunen müssen Sportplatzzäune deutlich höheren Belastungen standhalten – sowohl durch Ballkontakte als auch durch Witterungseinflüsse bei ganzjähriger Nutzung.',
-      'Wir haben uns für einen klassischen, grünen Maschendrahtzaun mit verstärkten Pfosten (Durchmesser 60mm statt Standard 48mm) entschieden. Diese Lösung ist kosteneffizient, extrem langlebig und fügt sich durch die grüne RAL 6005 Moosgrün-Beschichtung harmonisch in die Umgebung ein. Der Zaun hält auch harten Ballkontakten stand und sichert das Gelände zuverlässig ab. Die Maschenweite von 50x50mm verhindert das Durchgreifen und entspricht den Sicherheitsanforderungen für Sportanlagen gemäß DIN 18034 (Spielplätze und Freiräume zum Spielen).',
-      'Für Ballfangzäune hinter den Toren haben wir eine Höhe von 4 Metern gewählt, während die seitlichen Begrenzungszäune 2 Meter hoch sind. Die Pfosten wurden 100cm tief in Beton eingelassen (statt 80cm bei Privatgärten), um der erhöhten Belastung standzuhalten. Zusätzlich haben wir Eckpfosten und Torpfosten mit Streben verstärkt.',
-      'Besondere Herausforderung war die Montage im Gefälle und die Integration von Toren für die Pflegefahrzeuge. Wir haben zwei Flügeltore mit 4 Metern Breite eingebaut, die auch für Traktoren und kleine LKW passierbar sind. Dank unserer Erfahrung im gewerblichen Zaunbau konnten wir das Projekt fristgerecht vor Saisonbeginn fertigstellen. Auf Wunsch bieten wir auch Wartungsverträge für Vereine und Gemeinden an – regelmäßige Inspektionen und schnelle Reparaturen bei Beschädigungen inklusive.'
-    ],
-    tips: [
-      {
-        title: 'Ballfangzäune Höhe',
-        description: 'Hinter Toren empfehlen wir mindestens 4 bis 6 Meter Höhe. Normale Begrenzungszäune sind meist 2 Meter hoch.'
-      },
-      {
-        title: 'Stabilität',
-        description: 'Bei Sportplätzen müssen Pfosten tiefer einbetoniert werden als im Privatgarten, um der Belastung standzuhalten.'
-      }
-    ],
-    qa: [
-      {
-        question: 'Bieten Sie auch Reparaturen für Vereinszäune an?',
-        answer: 'Ja, wir reparieren Löcher im Maschendraht oder tauschen verbogene Pfosten kurzfristig aus.'
-      },
-      {
-        question: 'Machen Sie auch Pflasterarbeiten für Wege?',
-        answer: 'Selbstverständlich. Wir pflastern Zuwege, Zuschauerbereiche und Parkplätze passend zur Anlage.'
-      }
-    ]
-  }
-];
 
 
 // --- Utility Components ---
@@ -569,13 +355,13 @@ const ContactForm = () => {
               required
             />
             <label htmlFor="agb" className="text-xs text-gray-300">
-              Ich stimme den{' '}
+              Ich stimme der{' '}
               <a
-                href="/agb"
+                href="/datenschutz"
                 className="text-green-500 underline hover:text-green-400 transition-colors"
                 onClick={(e) => e.stopPropagation()}
               >
-                AGB
+                Datenschutzerklärung
               </a>{' '}
               zu und erlaube die Kontaktaufnahme.
             </label>
@@ -728,7 +514,7 @@ const ContactFormMobile = () => {
         <div className="flex items-start gap-3 mt-4 px-1">
           <input type="checkbox" className="mt-1 accent-[#4a7c59] w-4 h-4" required id="agb-mob-inner" />
           <label htmlFor="agb-mob-inner" className="text-[11px] text-gray-500 leading-normal">
-            Ich stimme den <a href="/agb" className="text-[#4a7c59] font-bold underline">AGB</a> zu und erlaube die Kontaktaufnahme.
+            Ich stimme der <a href="/datenschutz" className="text-[#4a7c59] font-bold underline">Datenschutzerklärung</a> zu und erlaube die Kontaktaufnahme.
           </label>
         </div>
 
@@ -799,7 +585,7 @@ const Hero = () => {
 
           <p className="text-white lg:text-gray-200 text-lg md:text-xl font-medium lg:font-light max-w-[340px] lg:max-w-2xl mx-auto lg:mx-0 lg:border-l-2 lg:border-gold-500 lg:pl-6 my-8 lg:mb-10 animate-[fadeInUp_1.3s_ease-out_forwards] lg:animate-[fadeInUp_1.4s_ease-out_forwards] drop-shadow-md">
             <strong>Ihr Experte für Gartenbau in Kuppenheim und Umgebung</strong><br />
-            Wir sind Ihr lokaler Fachbetrieb für professionellen Zaunbau, Pflasterarbeiten und Gartenpflege direkt in Kuppenheim. Egal ob Doppelstabmattenzaun oder Rollrasen – wir arbeiten in einem Umkreis von 150 km und liefern höchste Qualität für Rastatt, Karlsruhe, Baden-Baden und darüber hinaus.
+            Wir sind Ihr lokaler Fachbetrieb für Zaunbau, Pflasterarbeiten und Gartenpflege in Kuppenheim. Ob Doppelstabmattenzaun oder Rollrasen: Wir arbeiten in Kuppenheim, Rastatt, Karlsruhe, Baden-Baden und den umliegenden Gemeinden.
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4 animate-[fadeInUp_1.4s_ease-out_forwards] lg:animate-[fadeInUp_1.6s_ease-out_forwards] w-full max-w-[340px] lg:max-w-none justify-center lg:justify-start">
@@ -902,7 +688,7 @@ const ServicesSection = () => {
       title: "Rollrasen & Rasenpflege",
       desc: (
         <>
-          Ein sattgrüner, dichter Rasen ist das Herzstück jedes schönen Gartens und verwandelt jede Außenanlage in einen echten Hingucker. Unser Service zur professionellen Rasenpflege und Neuverlegung sorgt dafür, dass Ihre Grünflächen gesund und widerstandsfähig bleiben. Durch den gezielten Einsatz hochwertiger Düngemittel und die Verlegung von Premium-Zuchtgras garantieren wir Ihnen sofort sichtbare Ergebnisse, die lange anhalten. Erfahren Sie mehr darüber, wie wir Sie bei der Verlegung von <Link to="/rollrasen-kuppenheim" className="text-gold-500 underline font-bold">Rollrasen in Kuppenheim</Link> unterstützen und Ihren Garten kurzfristig verwandeln können.
+          Ein sattgrüner, dichter Rasen ist das Herzstück jedes schönen Gartens. Unser Service zur Rasenpflege und Neuverlegung sorgt dafür, dass Ihre Grünflächen gesund und widerstandsfähig bleiben. Durch gezielte Düngung, passende Schnitthöhen und die Verlegung von Rollrasen verbessern wir die Rasenfläche nachhaltig. Erfahren Sie mehr über <Link to="/rollrasen-kuppenheim" className="text-gold-500 underline font-bold">Rollrasen in Kuppenheim</Link>.
         </>
       ),
       link: "/rollrasen-kuppenheim"
@@ -969,7 +755,7 @@ const AboutPreview = () => (
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mt-4 leading-tight">Handwerkliche <span className="text-gold-500 italic">Tradition</span></h2>
 
             <p className="text-gray-300 text-base md:text-lg font-light leading-relaxed mt-4 md:mt-6">
-              Ich bin Memedali Limani, seit Jahren Ihr Ansprechpartner für Garten- und Landschaftsbau in Kuppenheim. Von der Zaunmontage mit Doppelstabmatten über Rasenpflege bis zur Terrassenreinigung – wir arbeiten sauber, termingerecht und mit Handwerker-Erfahrung, die man sieht. In Kuppenheim, Rastatt, Karlsruhe sowie im Umkreis von 150 km.
+              Ich bin Memedali Limani, Ihr Ansprechpartner für Garten- und Landschaftsbau in Kuppenheim. Von der Zaunmontage mit Doppelstabmatten über Rasenpflege bis zur Terrassenreinigung arbeiten wir sauber und termingerecht in Kuppenheim, Rastatt, Karlsruhe und den umliegenden Gemeinden.
             </p>
 
             {/* Unternehmensteil */}
@@ -1084,7 +870,7 @@ const Testimonials = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [isFirstExpanded, setIsFirstExpanded] = useState(false);
 
-  const googleMapsUrl = "https://www.google.com/maps/place/Luan+Allround+Service/@49.1195743,9.1717969,1768539a,35y,350.44h/data=!3m1!1e3!4m18!1m9!3m8!1s0x47971d9ddc21dc61:0x8b73b203f70f96b!2sLuan+Allround+Service!8m2!3d48.8264987!4d8.2535412!9m1!1b1!16s%2Fg%2F11rr2yqn18!3m7!1s0x47971d9ddc21dc61:0x8b73b203f70f96b!8m2!3d48.8264987!4d8.2535412!9m1!1b1!16s%2Fg%2F11rr2yqn18?entry=ttu&g_ep=EgoyMDI1MTIwMi4wIKXMDSoASAFQAw%3D%3D";
+  const googleMapsUrl = "https://maps.google.com/?cid=628035682730834283";
 
   const allReviews = [
     { name: "Matthias Schnepf", time: "vor 1 Monat", text: "Super nette Mitarbeiter und Chef. Machen Ihre Arbeiten sehr genau und professionell. Immer wieder gerne mit so einer super Firma. Haben uns einen Zaun machen lassen von 90 Metern – lief alles genau nach Plan!", rating: 5 },
@@ -1118,43 +904,14 @@ const Testimonials = () => {
     { name: "KANAS KOMPANI", time: "vor 4 Jahren", text: "Top Partner im Bereich Gartenbau und Zaunanlagen.", rating: 5 },
     { name: "Michael Bastian", time: "vor 4 Jahren", text: "Super Service, fairer Preis und erstklassige Arbeit.", rating: 5 },
     { name: "Mehmet Yüksel", time: "vor 4 Jahren", text: "Sehr zuverlässig, fleißig und freundlich. Gerne wieder!", rating: 5 }
-  ];
+  ].filter((review) => !/Preis|preis|günstig|Kosten|kosten|€/.test(review.text));
 
   const itemsPerPage = 3;
   const totalPages = Math.ceil(allReviews.length / itemsPerPage);
   const displayedReviews = allReviews.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage);
 
-  const reviewSchema = allReviews.map(review => ({
-    "@context": "https://schema.org",
-    "@type": "Review",
-    "itemReviewed": {
-      "@type": "LocalBusiness",
-      "name": "Luan Allround Service",
-      "image": "https://luan-allround-service.de/images/logo_resized.png"
-    },
-    "author": {
-      "@type": "Person",
-      "name": review.name
-    },
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": (review as any).rating || "5",
-      "bestRating": "5"
-    },
-    "reviewBody": review.text,
-    "publisher": {
-      "@type": "Organization",
-      "name": "Google"
-    }
-  }));
-
   return (
     <section className="py-16 md:py-24 bg-stone-100 relative overflow-hidden">
-      <Helmet>
-        <script type="application/ld+json" data-schema="reviews">
-          {JSON.stringify(reviewSchema)}
-        </script>
-      </Helmet>
       {/* Grid Background Pattern */}
       <div className="absolute inset-0 opacity-5 pointer-events-none" style={{
         backgroundImage: `url('./images/grid.png')`,
@@ -1163,7 +920,7 @@ const Testimonials = () => {
       }}></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <RevealOnScroll>
-          <SectionTitle subtitle="Google & MyHammer Bewertungen" title="Was unsere Kunden sagen" />
+          <SectionTitle subtitle="Google Bewertungen" title="Was unsere Kunden sagen" />
         </RevealOnScroll>
 
         {/* Reviews Grid */}
@@ -1289,7 +1046,7 @@ const Testimonials = () => {
           >
             <span className="font-bold text-blue-600">Google</span>
             <span className="text-sm font-semibold">4,9 / 5,0 ⭐⭐⭐⭐⭐</span>
-            <span className="text-xs text-gray-500 font-medium">(31 Bewertungen)</span>
+            <span className="text-xs text-gray-500 font-medium">(32 Bewertungen)</span>
           </a>
           <a
             href="https://www.my-hammer.de/auftragnehmer/luan-allround-service"
@@ -1352,84 +1109,15 @@ const WirMachenAuchSection = () => (
   </section>
 );
 
-const homePageSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Luan Allround Service",
-  "image": "https://luan-allround-service.de/images/logo_resized.png",
-  "@id": "https://luan-allround-service.de/#organization",
-  "url": "https://luan-allround-service.de",
-  "telephone": "+4917647999118",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Friedrichstraße 100",
-    "addressLocality": "Kuppenheim",
-    "postalCode": "76456",
-    "addressRegion": "Baden-Württemberg",
-    "addressCountry": "DE"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 48.8264987,
-    "longitude": 8.2535412
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "32"
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
-      "opens": "07:30",
-      "closes": "18:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Friday",
-      "opens": "07:30",
-      "closes": "13:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Saturday",
-      "opens": "08:00",
-      "closes": "12:00"
-    }
-  ],
-  "areaServed": {
-    "@type": "GeoCircle",
-    "geoMidpoint": {
-      "@type": "GeoCoordinates",
-      "latitude": 48.8265,
-      "longitude": 8.2535
-    },
-    "geoRadius": "150000" // 150 km
-  },
-  "department": [
-    {
-      "@type": "LocalBusiness",
-      "name": "Garten- und Landschaftsbau",
-      "telephone": "+4917647999118"
-    },
-    {
-      "@type": "LocalBusiness",
-      "name": "Zaunbau & 3D-Zaunkonfigurator",
-      "telephone": "+4917647999118"
-    }
-  ]
-};
 
 const HomePage = () => (
   <>
     <SEOHead
-      title="Garten- & Landschaftsbau in Kuppenheim | Zaunbau Rastatt | Luan Allround Service"
-      description="Ihr Experte für Garten- & Landschaftsbau in Kuppenheim, Zaunbau in Rastatt & 3D-Zaunplaner. Kostenloses Vor-Ort-Aufmaß & Festpreise: 0176 47999118."
+      title="Garten- & Landschaftsbau Kuppenheim | Luan Allround Service"
+      description="Garten- und Landschaftsbau, Zaunbau, Pflasterarbeiten und Terrassenbau in Kuppenheim, Rastatt und Umgebung. Kostenlose Beratung: 0176 47999118."
       keywords="Zaun in Kuppenheim, Zaun Kuppenheim, Zaunbau in Kuppenheim, Zaun Rastatt, Zaunbau in der Nähe, Allrounder, Zaun, Zaunbau Landau, Doppelstabmattenzaun, Zäune Rastatt 76437, Zaunbauer in der Nähe, Zäune Waldbronn 76337, Zaunbau"
       canonical="https://luan-allround-service.de/"
     />
-    <SchemaMarkup type="LocalBusiness" data={{...homePageSchema, "@type": undefined, "@context": undefined}} />
     <Hero />
     <ZaunKonfiguratorSection />
     <ServicesSection />
@@ -1441,48 +1129,35 @@ const HomePage = () => (
   </>
 );
 
+
 const servicesPageSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "serviceType": "Garten- und Landschaftsbau",
+  "name": "Garten- und Landschaftsbau in Kuppenheim und Umgebung",
   "provider": {
-    "@type": "LocalBusiness",
-    "name": "Luan Allround Service"
+    "@id": "https://luan-allround-service.de/#business"
   },
-  "areaServed": {
-    "@type": "GeoCircle",
-    "geoMidpoint": {
-      "@type": "GeoCoordinates",
-      "latitude": 48.8265,
-      "longitude": 8.2535
-    },
-    "geoRadius": "150000"
-  },
+  "areaServed": [
+    { "@type": "City", "name": "Kuppenheim" },
+    { "@type": "City", "name": "Rastatt" },
+    { "@type": "City", "name": "Baden-Baden" },
+    { "@type": "City", "name": "Karlsruhe" },
+    { "@type": "City", "name": "Gaggenau" },
+    { "@type": "City", "name": "Bischweier" },
+    { "@type": "City", "name": "Waldbronn" },
+    { "@type": "City", "name": "Landau in der Pfalz" }
+  ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Unsere Leistungen",
+    "name": "Leistungen",
     "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Zaunmontage"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Gartenpflege"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Pflasterarbeiten"
-        }
-      }
+      { "@type": "Service", "name": "Zaunbau und Doppelstabmattenzäune" },
+      { "@type": "Service", "name": "Pflasterarbeiten" },
+      { "@type": "Service", "name": "Terrassenbau" },
+      { "@type": "Service", "name": "Gartenpflege und Rasenpflege" },
+      { "@type": "Service", "name": "Sichtschutz und Gabionen" },
+      { "@type": "Service", "name": "Heckenschnitt und Baumpflege" }
     ]
   }
 };
@@ -1490,17 +1165,40 @@ const servicesPageSchema = {
 const ServicesPage = () => (
   <>
     <SEOHead
-      title="Unsere Leistungen – Zaunbau, Gartenpflege & Reinigung in Kuppenheim | Luan Allround Service"
-      description="Professionelle Garten- und Landschaftsbau Dienstleistungen in Kuppenheim und im Umkreis von 150 km: ✓ Zaunmontage ✓ Rasenpflege ✓ Heckenschnitt ✓ Terrassenreinigung ✓ Pflasterarbeiten. Faire Preise, schnelle Umsetzung. Jetzt anfragen!"
+      title="Leistungen: Zaunbau, Pflasterarbeiten & Gartenpflege | Luan Allround Service"
+      description="Zaunbau, Pflasterarbeiten, Terrassenbau, Gartenpflege und Rasenpflege in Kuppenheim, Rastatt und Umgebung. Kostenlose Beratung: 0176 47999118."
       keywords="Zaunbau Kuppenheim, Gartenpflege Kuppenheim, Rasenmähen Rastatt, Heckenschnitt Baden-Baden, Terrassenreinigung Karlsruhe, Pflasterarbeiten Kuppenheim, Hochdruckreinigung, Gartenbau Dienstleistungen"
+      schema={servicesPageSchema}
     />
-    <SchemaMarkup type="Service" data={{...servicesPageSchema, "@type": undefined, "@context": undefined}} />
     <PageHeader
       title="Unsere Leistungen"
       subtitle="Handwerkskunst & Qualität"
       image="https://images.unsplash.com/photo-1557429287-b2e26467fc2b?q=80&w=2000&auto=format&fit=crop&quot"
     />
     <ServicesSection />
+    <section className="py-14 md:py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-2xl md:text-3xl font-serif text-earth-900 text-center mb-3">
+          Alle Leistungen im Überblick
+        </h2>
+        <p className="text-gray-600 text-center max-w-3xl mx-auto mb-10">
+          Von Zaunbau und Pflasterarbeiten bis Gartenpflege und Baumpflege:
+          Wählen Sie eine Leistung für Details und die Verfügbarkeit in Kuppenheim.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {services.map((service) => (
+            <Link
+              key={service.slug}
+              to={`/${service.slug}-kuppenheim`}
+              className="flex items-center justify-between p-5 border border-stone-200 bg-stone-50 hover:border-gold-500 hover:text-gold-600 transition-colors"
+            >
+              <span className="font-bold text-earth-900">{service.name}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
     <section className="py-12 md:py-20 bg-earth-900 text-center text-white">
       <div className="max-w-4xl mx-auto px-4">
         <h2 className="text-2xl md:text-3xl font-serif mb-4 md:mb-6">Individuelle Beratung gewünscht?</h2>
@@ -1517,8 +1215,8 @@ const ServicesPage = () => (
 const ProjectsPage = () => (
   <>
     <SEOHead
-      title="Projekte & Referenzen – Garten- & Zaunbau in Kuppenheim | Luan Allround Service"
-      description="Entdecken Sie unsere erfolgreich abgeschlossenen Gartenbau-Projekte in Kuppenheim, Rastatt, Baden-Baden und im Umkreis von 150 km. ✓ Vorher-Nachher-Vergleiche ✓ Zaunbau ✓ Gartenanlagen ✓ Pflasterarbeiten. Überzeugen Sie sich von unserer Qualität!"
+      title="Projekte & Referenzen | Luan Allround Service Kuppenheim"
+      description="Einblicke in Zaunbau, Pflasterarbeiten, Terrassenbau und Gartenpflege von Luan Allround Service in Kuppenheim und Umgebung."
       keywords="Gartenbau Projekte Kuppenheim, Zaunbau Referenzen, Landschaftsbau Beispiele, Vorher Nachher Garten, Gartenprojekte Rastatt, Referenzen Gartenbau Baden-Baden"
     />
     <PageHeader
@@ -1529,7 +1227,7 @@ const ProjectsPage = () => (
     <ProjectsGallery />
     <div className="bg-stone-50 py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 text-center">
-        <p className="text-gray-500 italic text-sm md:text-base">Ausgewählte Projekte aus den Jahren 2020-2024</p>
+        <p className="text-gray-500 italic text-sm md:text-base">Einblicke in ausgeführte Arbeiten aus Kuppenheim und Umgebung</p>
       </div>
     </div>
   </>
@@ -1538,8 +1236,8 @@ const ProjectsPage = () => (
 const AboutPage = () => (
   <>
     <SEOHead
-      title="Über Uns – Ihr Landschaftsgärtner in Kuppenheim | Memedali Limani | Luan Allround Service"
-      description="Erfahren Sie mehr über Luan Allround Service. Ihr zuverlässiger Partner für Gartenbau in Kuppenheim und 150 km Umkreis mit über 5 Jahren Erfahrung, 100+ realisierten Projekten und 100% Kundenzufriedenheit. Professionell, pünktlich, fair."
+      title="Über uns: Luan Allround Service in Kuppenheim | Memedali Limani"
+      description="Luan Allround Service: Garten- und Landschaftsbau in Kuppenheim. Inhaber Memedali Limani. Einsatzgebiet Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und Umgebung."
       keywords="Landschaftsgärtner Kuppenheim, Memedali Limani, Luan Allround Service Team, Gartenbau Erfahrung, Gärtner Rastatt, Landschaftsbau Firma Baden-Württemberg"
     />
     <PageHeader
@@ -1574,7 +1272,7 @@ const AboutPage = () => (
 
           <h3 className="text-2xl md:text-3xl font-serif text-earth-900 mb-4 md:mb-6 text-center">Handwerk mit Herz und regionaler Expertise</h3>
           <p className="leading-loose text-gray-600 mb-4 md:mb-6 text-sm md:text-base">
-            Als Ihr lokaler Landschaftsgärtner für den Raum Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und im gesamten Umkreis von 150 km bringe ich Erfahrung, Zuverlässigkeit und ein Auge fürs Detail in jedes Projekt. Ob Gartenpflege, professioneller Zaunbau oder gründliche Reinigungsarbeiten – mein Ziel ist es, Ihre Außenbereiche in gepflegte und funktionale Wohlfühlorte zu verwandeln.
+            Als Ihr lokaler Landschaftsgärtner für den Raum Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und die umliegenden Gemeinden bringe ich Erfahrung, Zuverlässigkeit und ein Auge fürs Detail in jedes Projekt. Ob Gartenpflege, Zaunbau oder Reinigungsarbeiten – mein Ziel ist es, Ihre Außenbereiche in gepflegte und funktionale Wohlfühlorte zu verwandeln.
           </p>
           <p className="leading-loose text-gray-600 mb-4 md:mb-6 text-sm md:text-base">
             Wir verstehen, dass jeder Garten einzigartig ist. Deshalb setzen wir auf eine persönliche Beratung und maßgeschneiderte Konzepte, die genau auf Ihre Wünsche und die Gegebenheiten vor Ort abgestimmt sind. Wir verbinden traditionelle Handwerkskunst mit modernen Techniken, um nachhaltige und ästhetisch ansprechende Ergebnisse zu schaffen, an denen Sie lange Freude haben werden.
@@ -1582,16 +1280,16 @@ const AboutPage = () => (
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 py-8 md:py-12 text-center border-y border-gray-200 my-8 md:my-12">
             <div>
-              <span className="block text-2xl md:text-4xl font-serif text-gold-500 mb-1 md:mb-2">5+</span>
-              <span className="text-xs uppercase tracking-widest text-gray-500">Jahre Erfahrung</span>
+              <span className="block text-2xl md:text-4xl font-serif text-gold-500 mb-1 md:mb-2">4,9/5</span>
+              <span className="text-xs uppercase tracking-widest text-gray-500">Google-Bewertung</span>
             </div>
             <div>
-              <span className="block text-2xl md:text-4xl font-serif text-gold-500 mb-1 md:mb-2">100+</span>
-              <span className="text-xs uppercase tracking-widest text-gray-500">Realisierte Projekte</span>
+              <span className="block text-2xl md:text-4xl font-serif text-gold-500 mb-1 md:mb-2">32</span>
+              <span className="text-xs uppercase tracking-widest text-gray-500">Google-Rezensionen</span>
             </div>
             <div>
-              <span className="block text-2xl md:text-4xl font-serif text-gold-500 mb-1 md:mb-2">100%</span>
-              <span className="text-xs uppercase tracking-widest text-gray-500">Kundenzufriedenheit</span>
+              <span className="block text-2xl md:text-4xl font-serif text-gold-500 mb-1 md:mb-2">8</span>
+              <span className="text-xs uppercase tracking-widest text-gray-500">Einsatzgebiete</span>
             </div>
           </div>
 
@@ -1618,9 +1316,10 @@ const AboutPage = () => (
 
 const ContactPage = () => (
   <>
-    <PageMeta
-      title="Kontakt & Kostenloses Angebot – Luan Allround Service"
-      description="Kontaktieren Sie uns für ein unverbindliches Angebot! Telefon: 0176 47999118. Wir beraten Sie gerne zu Ihrem Gartenprojekt in Kuppenheim & Umgebung."
+    <SEOHead
+      title="Kontakt & unverbindliches Angebot | Luan Allround Service"
+      description="Kontaktieren Sie Luan Allround Service für ein unverbindliches Angebot. Telefon: 0176 47999118. Beratung zu Garten-, Zaun- und Pflasterarbeiten in Kuppenheim und Umgebung."
+      canonical="https://luan-allround-service.de/kontakt"
     />
     <PageHeader
       title="Kontakt"
@@ -1643,7 +1342,7 @@ const ContactPage = () => (
                 <MapPin className="text-gold-500 mt-1 mr-4 shrink-0" size={24} />
                 <div>
                   <h4 className="font-serif text-lg text-earth-900 mb-2">Unser Standort</h4>
-                  <p className="text-gray-600">Deutschland (Tätig im Umkreis von 150 km)<br />Anfahrt bundesweit auf Anfrage</p>
+                  <p className="text-gray-600">Friedrichstraße 100<br />76456 Kuppenheim<br />Einsatzgebiet: Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und Umgebung</p>
                 </div>
               </div>
 
@@ -1652,7 +1351,7 @@ const ContactPage = () => (
                 <div>
                   <h4 className="font-serif text-lg text-earth-900 mb-2">Telefon</h4>
                   <a href="tel:+4917647999118" className="text-earth-900 hover:text-gold-500 transition-colors font-bold text-lg">+49 17647999118</a>
-                  <p className="text-gray-600 text-sm mt-1">Montag bis Freitag: 9:00 - 18:00 Uhr</p>
+                  <p className="text-gray-600 text-sm mt-1">Mo–Do: 07:30–18:00 Uhr · Fr: 07:30–13:00 Uhr · Sa: 08:00–12:00 Uhr</p>
                 </div>
               </div>
 
@@ -1669,7 +1368,7 @@ const ContactPage = () => (
                 <h4 className="font-serif text-lg text-earth-900 mb-4">Folgen Sie uns</h4>
                 <div className="flex space-x-4">
                   <a
-                    href="https://www.facebook.com/profile.php?id=61584302041280"
+                    href="https://www.facebook.com/profile.php?id=61573146296399"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-earth-900 text-white p-3 rounded-full hover:bg-gold-500 transition-colors"
@@ -1703,7 +1402,7 @@ const BlogListPage = () => (
   <>
     <SEOHead
       title="Garten-Ratgeber & Blog – Tipps vom Profi | Luan Allround Service Kuppenheim"
-      description="Wertvolle Tipps zur Gartenpflege, Zaunbau-Ratgeber und Einblicke in unsere tägliche Arbeit in Kuppenheim. ✓ Praktische Anleitungen ✓ Vorher-Nachher-Projekte ✓ Expertenwissen. Bleiben Sie informiert!"
+      description="Ratgeber zu Gartenpflege, Zaunbau, Pflasterarbeiten und Terrassenbau von Luan Allround Service in Kuppenheim und Umgebung. Praktische Anleitungen und Planungshinweise."
       keywords="Gartenpflege Tipps, Zaunbau Ratgeber, Gartenbau Blog, Landschaftsbau Tipps Kuppenheim, Rasen pflegen, Hecke schneiden Anleitung, Garten Ratgeber Baden-Württemberg"
     />
     <PageHeader
@@ -1720,7 +1419,7 @@ const BlogListPage = () => (
       }}></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <RevealOnScroll>
-          <SectionTitle subtitle="Aus der Praxis" title="Unsere Projekt-Geschichten" />
+          <SectionTitle subtitle="Ratgeber & Planung" title="Gartenwissen von Luan Allround Service" />
         </RevealOnScroll>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
@@ -1790,26 +1489,40 @@ const BlogPostPage = () => {
         title={`${post.title} – Gartenbau Blog | Luan Allround Service`}
         description={post.excerpt}
         keywords={`${post.title}, Gartenbau Kuppenheim, Landschaftsbau Tipps, ${post.slug}`}
-        ogImage={`https://www.luan-allround-service.de${post.image}`}
+        ogImage={`https://luan-allround-service.de${post.image}`}
+        articleDate={post.date}
+        articleModified={post.date}
+        articleSection="Garten- und Landschaftsbau"
         schema={{
           "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          "headline": post.title,
-          "description": post.excerpt,
-          "image": `https://www.luan-allround-service.de${post.image}`,
-          "datePublished": post.date,
-          "author": {
-            "@type": "Organization",
-            "name": "Luan Allround Service"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Luan Allround Service",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://www.luan-allround-service.de/images/logo.png"
+          "@graph": [
+            {
+              "@type": "BlogPosting",
+              "@id": `https://luan-allround-service.de/blog/${post.slug}#article`,
+              "headline": post.title,
+              "description": post.excerpt,
+              "image": `https://luan-allround-service.de${post.image}`,
+              "datePublished": post.date,
+              "dateModified": post.date,
+              "mainEntityOfPage": `https://luan-allround-service.de/blog/${post.slug}`,
+              "author": {
+                "@type": "Person",
+                "name": "Memedali Limani",
+                "worksFor": { "@id": "https://luan-allround-service.de/#business" }
+              },
+              "publisher": { "@id": "https://luan-allround-service.de/#business" },
+              "inLanguage": "de-DE"
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `https://luan-allround-service.de/blog/${post.slug}#faq`,
+              "mainEntity": post.qa.map((item) => ({
+                "@type": "Question",
+                "name": item.question,
+                "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+              }))
             }
-          }
+          ]
         }}
       />
       {/* Hero Section */}
@@ -1978,12 +1691,7 @@ const FullGalleryPage = () => {
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  // SEO effect
-  useEffect(() => {
-    document.title = "Galerie – Unsere Arbeit in Bildern | Luan Allround Service";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Stöbern Sie durch unsere Bildergalerie: Zaunbau, Gartengestaltung, Vorher-Nachher Bilder und mehr aus Kuppenheim und Umgebung.");
-  }, []);
+  // SEO effect removed: metadata is rendered by SEOHead below.
 
   const allGalleryImages: ProjectImage[] = [
     { id: '1', url: img1, title: '' },
@@ -2062,6 +1770,11 @@ const FullGalleryPage = () => {
 
   return (
     <>
+      <SEOHead
+        title="Galerie: Zaunbau, Pflasterarbeiten & Gartengestaltung | Luan Allround Service"
+        description="Bildergalerie mit Außenanlagen von Luan Allround Service: Zaunbau, Pflasterarbeiten, Terrassenbau und Gartenpflege in Kuppenheim und Umgebung."
+        canonical="https://luan-allround-service.de/galerie"
+      />
       <PageHeader
         title="Unsere Galerie"
         subtitle="Elegante Projekte"
@@ -2077,7 +1790,7 @@ const FullGalleryPage = () => {
         }}></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <RevealOnScroll>
-            <SectionTitle subtitle="Vollständiges Portfolio" title="20+ Premium Projekte" align="center" />
+            <SectionTitle subtitle="Einblicke in unsere Arbeit" title="Projekte & Außenanlagen" align="center" />
           </RevealOnScroll>
 
           {/* Masonry-Style Gallery Grid */}
@@ -2090,7 +1803,8 @@ const FullGalleryPage = () => {
                 >
                   <img
                     src={String(img.url)}
-                    alt={img.title}
+                    alt={img.title || "Außenanlage von Luan Allround Service"}
+                    loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-125"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-earth-900/90 via-earth-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col items-center justify-end p-6">
@@ -2121,7 +1835,7 @@ const FullGalleryPage = () => {
             <div className="max-w-3xl">
               <h3 className="text-2xl md:text-3xl font-serif text-earth-900 mb-4">Lassen Sie sich inspirieren</h3>
               <p className="text-gray-600 text-base md:text-lg mb-6 leading-relaxed">
-                Jedes Projekt in dieser Galerie ist ein Meisterwerk individuellen Designs. Von modernen Infrarot-Saunen bis zu traditionellen finnischen Ausführungen – entdecken Sie die vielfältigen Möglichkeiten für Ihre Traumsauna.
+                Die Bilder zeigen Außenanlagen aus dem Leistungsbereich von Luan Allround Service: Zaunbau, Pflasterarbeiten, Terrassen und Gartenpflege. Jedes Projekt wird nach Fläche, Untergrund und Nutzung individuell geplant.
               </p>
               <Link to={NavigationLinks.CONTACT} className="inline-block px-8 py-3 bg-earth-900 text-white font-bold uppercase tracking-widest hover:bg-gold-500 hover:text-earth-900 transition-colors rounded-lg">
                 Beratung Anfragen
@@ -2201,20 +1915,6 @@ const FullGalleryPage = () => {
 
 
 // Component for SEO Metadata
-const PageMeta: React.FC<{ title: string; description: string }> = ({ title, description }) => {
-  useEffect(() => {
-    document.title = title;
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.setAttribute('name', 'description');
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute('content', description);
-  }, [title, description]);
-  return null;
-};
-
 // Location Page Router Component
 const LocationPageRouter = () => {
   const { citySlug } = useParams<{ citySlug: string }>();
@@ -2286,31 +1986,22 @@ const App = () => {
           <main className="flex-grow">
             <Routes>
               <Route path={NavigationLinks.HOME} element={<HomePage />} />
-              <Route path="/services" element={<ServicesPage />} />
               <Route path="/leistungen" element={<ServicesPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projekte" element={<ProjectsPage />} />
-              <Route path="/gallery" element={<FullGalleryPage />} />
               <Route path="/galerie" element={<FullGalleryPage />} />
               <Route path="/blog" element={<BlogListPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
-              <Route path="/about" element={<AboutPage />} />
               <Route path="/ueber-uns" element={<AboutPage />} />
-              <Route path="/contact" element={<ContactPage />} />
               <Route path="/kontakt" element={<ContactPage />} />
               <Route path="/impressum" element={<ImpressumPage />} />
               <Route path="/datenschutz" element={<DatenschutzPage />} />
 
-              {/* 3D Zaunkonfigurator Routes */}
+              {/* 3D Zaunkonfigurator */}
               <Route path="/zaun-konfigurator" element={<ZaunKonfiguratorPage />} />
-              <Route path="/konfigurator" element={<ZaunKonfiguratorPage />} />
-              <Route path="/zaun-planer" element={<ZaunKonfiguratorPage />} />
 
-              {/* Location-specific landing pages for SEO */}
+              {/* Standorte */}
+              <Route path="/standorte" element={<LocationsIndexPage />} />
               <Route path="/standorte/:citySlug" element={<LocationPageRouter />} />
-
-              {/* Dynamic Service + City Landing Pages */}
-              <Route path="/leistungen/:slug" element={<LocalServicePage />} />
 
               {/* Generate all Service × City SEO Landing Pages */}
               {(() => {

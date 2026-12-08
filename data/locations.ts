@@ -1,5 +1,5 @@
-// Location Data for SEO Landing Pages
-// This file contains information for each city/location we serve
+// Location data for the German city landing pages.
+// Descriptions are factual and contain no prices, no invented reviews and no placeholder map IDs.
 
 export interface LocationData {
     city: string;
@@ -9,12 +9,9 @@ export interface LocationData {
     description: string;
     landmarks: string[];
     services: string[];
-    testimonial?: {
-        text: string;
-        author: string;
-        service: string;
-    };
     mapUrl: string;
+    latitude?: number;
+    longitude?: number;
 }
 
 export const locations: LocationData[] = [
@@ -24,31 +21,28 @@ export const locations: LocationData[] = [
         postalCode: '76456',
         region: 'Baden-Württemberg',
         description:
-            'Professioneller Garten- und Landschaftsbau direkt vor Ihrer Haustür. Zaunbau, Rasenpflege, Pflasterarbeiten und mehr – zuverlässig und termingerecht in Kuppenheim.',
+            'Unser Betriebssitz liegt in Kuppenheim. Von hier aus führen wir Zaunbau, Pflasterarbeiten, Terrassenbau und Gartenpflege im Ort und in der umliegenden Region aus.',
         landmarks: [
-            'Innenstadt Kuppenheim',
-            'Neubaugebiet Kuppenheim-Süd',
+            'Kuppenheim Innenstadt',
+            'Kuppenheim-Süd',
             'Industriegebiet Kuppenheim',
             'Kuppenheimer Wald',
-            'Murg-Uferbereich',
+            'Murg-Uferbereich'
         ],
         services: [
-            'Zaunbau & Zaunmontage',
-            'Gartenpflege & Rasenmähen',
+            'Zaunbau und Zaunmontage',
+            'Gartenpflege und Rasenmähen',
             'Heckenschnitt',
             'Pflasterarbeiten',
             'Terrassenbau',
-            'Hochdruckreinigung',
-            'Grünschnittentsorgung',
-            'Saisonale Gartenpflege',
+            'Sichtschutz und Gabionen',
+            'Rollrasenverlegung',
+            'Reinigung von Außenflächen'
         ],
-        testimonial: {
-            text: 'Schnell, sauber und professionell. Unser neuer Zaun steht perfekt und sieht großartig aus!',
-            author: 'Familie Müller',
-            service: 'Zaunbau',
-        },
         mapUrl:
-            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10537.765!2d8.2535412!3d48.8264987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4796f7e7e7e7e7e7%3A0x0!2sKuppenheim!5e0!3m2!1sde!2sde!4v1234567890',
+            'https://www.google.com/maps?q=Luan+Allround+Service,+Friedrichstra%C3%9Fe+100,+76456+Kuppenheim&output=embed',
+        latitude: 48.8264987,
+        longitude: 8.2535412
     },
     {
         city: 'Rastatt',
@@ -56,31 +50,27 @@ export const locations: LocationData[] = [
         postalCode: '76437',
         region: 'Baden-Württemberg',
         description:
-            'Ihr lokaler Partner für Gartenbau in Rastatt. Ob Zaunmontage, Rasenpflege oder Terrassenbau – wir setzen Ihre Gartenwünsche mit handwerklicher Präzision um.',
+            'Rastatt gehört zu unserem direkten Einsatzgebiet. Wir übernehmen Zaunbau, Pflasterarbeiten, Terrassenbau und Gartenpflege für private Grundstücke und gewerbliche Außenflächen.',
         landmarks: [
             'Schloss Rastatt',
             'Rastatter Innenstadt',
             'Rheinauenpark',
-            'Neubaugebiete im Westen',
-            'Industriegebiet Rastatt-Süd',
+            'Rastatt-West',
+            'Industriegebiet Rastatt-Süd'
         ],
         services: [
-            'Zaunbau & Sichtschutz',
-            'Professionelle Gartenpflege',
-            'Pflasterarbeiten & Wegebau',
+            'Zaunbau und Sichtschutz',
+            'Gartenpflege',
+            'Pflasterarbeiten und Wegebau',
             'Terrassenbau',
-            'Rasenmähen & Vertikutieren',
-            'Heckenschnitt & Formschnitt',
-            'Objektreinigung',
-            'Gartenumgestaltung',
+            'Rasenmähen und Vertikutieren',
+            'Heckenschnitt und Formschnitt',
+            'Reinigung von Außenflächen',
+            'Gartenumgestaltung'
         ],
-        testimonial: {
-            text: 'Hervorragende Arbeit bei Pflasterarbeiten. Das Team war pünktlich, freundlich und sehr professionell.',
-            author: 'Herr Schmidt',
-            service: 'Pflasterarbeiten',
-        },
-        mapUrl:
-            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10537.765!2d8.2035!3d48.8566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4796f5f5f5f5f5f5%3A0x0!2sRastatt!5e0!3m2!1sde!2sde!4v1234567890',
+        mapUrl: 'https://www.google.com/maps?q=Rastatt,+Baden-W%C3%BCrttemberg&output=embed',
+        latitude: 48.8585,
+        longitude: 8.2035
     },
     {
         city: 'Baden-Baden',
@@ -88,31 +78,27 @@ export const locations: LocationData[] = [
         postalCode: '76530',
         region: 'Baden-Württemberg',
         description:
-            'Exklusiver Gartenbau-Service in Baden-Baden. Wir gestalten und pflegen Ihren Garten mit höchsten Ansprüchen an Qualität und Ästhetik.',
+            'In Baden-Baden realisieren wir Außenanlagen für Wohnhäuser und Gewerbeflächen. Dazu gehören Zaunbau, Terrassenbau, Pflasterarbeiten und die laufende Gartenpflege.',
         landmarks: [
             'Kurpark Baden-Baden',
             'Lichtentaler Allee',
-            'Innenstadt Baden-Baden',
-            'Villen-Viertel Weststadt',
-            'Rebland Baden-Baden',
+            'Baden-Badener Innenstadt',
+            'Weststadt',
+            'Rebland'
         ],
         services: [
-            'Exklusive Gartengestaltung',
-            'Premium-Zaunbau',
-            'Gartenpflege & Dauerpflege',
+            'Gartengestaltung',
+            'Zaunbau und Sichtschutz',
+            'Gartenpflege',
             'Terrassenbau mit Naturstein',
-            'Objektpflege für gehobene Ansprüche',
-            'Heckenschnitt & Formgehölze',
-            'Hochdruckreinigung',
-            'Winterdienst',
+            'Pflasterarbeiten',
+            'Heckenschnitt und Formgehölze',
+            'Reinigung von Außenflächen',
+            'Rollrasenverlegung'
         ],
-        testimonial: {
-            text: 'Sehr zuvorkommend und mit Auge fürs Detail. Unsere Terrasse ist ein Traum geworden!',
-            author: 'Familie Weber',
-            service: 'Terrassenbau',
-        },
-        mapUrl:
-            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10537.765!2d8.2405!3d48.7606!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4796e6e6e6e6e6e6%3A0x0!2sBaden-Baden!5e0!3m2!1sde!2sde!4v1234567890',
+        mapUrl: 'https://www.google.com/maps?q=Baden-Baden,+Baden-W%C3%BCrttemberg&output=embed',
+        latitude: 48.7606,
+        longitude: 8.2405
     },
     {
         city: 'Karlsruhe',
@@ -120,26 +106,27 @@ export const locations: LocationData[] = [
         postalCode: '76131',
         region: 'Baden-Württemberg',
         description:
-            'Gartenbau-Dienstleistungen für Karlsruhe und Umgebung. Schnell, zuverlässig und mit fairen Preisen – das ist Luan Allround Service.',
+            'Für Karlsruhe und die angrenzenden Stadtteile bieten wir Zaunbau, Pflasterarbeiten, Terrassenbau und Gartenpflege an. Private Gärten und gewerbliche Flächen betreuen wir nach abgestimmtem Leistungsumfang.',
         landmarks: [
             'Karlsruher Stadtgebiet',
             'Durlach',
             'Neureut',
             'Mühlburg',
-            'Südstadt Karlsruhe',
+            'Südstadt'
         ],
         services: [
-            'Zaunbau & Tormontage',
-            'Gartenpflege für Privat & Gewerbe',
+            'Zaunbau und Tormontage',
+            'Gartenpflege für Privat und Gewerbe',
             'Pflasterarbeiten',
-            'Einfahrten & Parkplätze',
+            'Einfahrten und Stellplätze',
             'Rasenpflege',
             'Heckenschnitt',
-            'Objektreinigung',
-            'Grünflächenpflege',
+            'Reinigung von Außenflächen',
+            'Grünflächenpflege'
         ],
-        mapUrl:
-            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10537.765!2d8.4037!3d49.0069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4797e1e1e1e1e1e1%3A0x0!2sKarlsruhe!5e0!3m2!1sde!2sde!4v1234567890',
+        mapUrl: 'https://www.google.com/maps?q=Karlsruhe,+Baden-W%C3%BCrttemberg&output=embed',
+        latitude: 49.0069,
+        longitude: 8.4037
     },
     {
         city: 'Gaggenau',
@@ -147,13 +134,13 @@ export const locations: LocationData[] = [
         postalCode: '76571',
         region: 'Baden-Württemberg',
         description:
-            'Zuverlässiger Gartenbau-Partner in Gaggenau. Von Zaunbau bis Gartenpflege – wir sind Ihr Ansprechpartner für alle Außenarbeiten.',
+            'In Gaggenau und den angrenzenden Ortschaften übernehmen wir Zaunmontage, Gartenpflege, Rasenpflege, Heckenschnitt und Pflasterarbeiten.',
         landmarks: [
             'Gaggenau Innenstadt',
             'Bad Rotenfels',
             'Freiolsheim',
             'Murgtal',
-            'Industriegebiet Gaggenau',
+            'Industriegebiet Gaggenau'
         ],
         services: [
             'Zaunmontage',
@@ -162,11 +149,12 @@ export const locations: LocationData[] = [
             'Heckenschnitt',
             'Pflasterarbeiten',
             'Terrassenbau',
-            'Hochdruckreinigung',
-            'Kleinere Gartenarbeiten',
+            'Reinigung von Außenflächen',
+            'Kleinere Gartenarbeiten'
         ],
-        mapUrl:
-            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10537.765!2d8.3262!3d48.8044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4796f9f9f9f9f9f9%3A0x0!2sGaggenau!5e0!3m2!1sde!2sde!4v1234567890',
+        mapUrl: 'https://www.google.com/maps?q=Gaggenau,+Baden-W%C3%BCrttemberg&output=embed',
+        latitude: 48.8044,
+        longitude: 8.3262
     },
     {
         city: 'Bischweier',
@@ -174,25 +162,25 @@ export const locations: LocationData[] = [
         postalCode: '76476',
         region: 'Baden-Württemberg',
         description:
-            'Garten- und Landschaftsbau in Bischweier. Persönlicher Service aus der Region für die Region – kompetent und fair.',
+            'Bischweier liegt in der Nähe unseres Betriebssitzes. Wir führen dort Zaunbau, Gartenpflege, Rasenpflege, Heckenschnitt und kleinere Pflasterarbeiten aus.',
         landmarks: [
             'Bischweier Ortskern',
-            'Neubaugebiete',
-            'Umgebung Bischweier',
-            'Murgtal-Region',
+            'Bischweier Wohngebiete',
+            'Murgtal-Region'
         ],
         services: [
             'Zaunbau',
             'Gartenpflege',
-            'Rasenmähen & Pflege',
+            'Rasenmähen und Pflege',
             'Heckenschnitt',
             'Pflasterarbeiten',
-            'Kleinere Bauarbeiten',
-            'Hochdruckreinigung',
-            'Grünschnitt',
+            'Kleinere Gartenarbeiten',
+            'Reinigung von Außenflächen',
+            'Grünschnittentsorgung'
         ],
-        mapUrl:
-            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10537.765!2d8.3167!3d48.8569!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4796f0f0f0f0f0f0%3A0x0!2sBischweier!5e0!3m2!1sde!2sde!4v1234567890',
+        mapUrl: 'https://www.google.com/maps?q=Bischweier,+Baden-W%C3%BCrttemberg&output=embed',
+        latitude: 48.8569,
+        longitude: 8.3167
     },
     {
         city: 'Waldbronn',
@@ -200,25 +188,27 @@ export const locations: LocationData[] = [
         postalCode: '76337',
         region: 'Baden-Württemberg',
         description:
-            'Professioneller Zaunbau und Garten- & Landschaftsbau in Waldbronn (76337). Doppelstabmattenzäune, Sichtschutz, Terrassen- und Pflasterarbeiten mit kostenlosem Vor-Ort-Aufmaß.',
+            'In Waldbronn bieten wir Zaunbau, Doppelstabmattenzäune, Sichtschutz, Pflasterarbeiten, Terrassenbau und Gartenpflege an. Die Ortsteile Reichenbach, Busenbach und Etzenrot gehören zum Einsatzgebiet.',
         landmarks: [
             'Waldbronn-Reichenbach',
             'Waldbronn-Busenbach',
             'Waldbronn-Etzenrot',
             'Kurpark Waldbronn',
-            'Albtal-Region',
+            'Albtal-Region'
         ],
         services: [
-            'Zaunbau & Zaunmontage',
-            'Doppelstabmattenzaun 6/5/6 & 8/6/8',
+            'Zaunbau und Zaunmontage',
+            'Doppelstabmattenzäune 6/5/6 und 8/6/8',
             'Sichtschutzzäune',
             'Pflasterarbeiten',
             'Terrassenbau',
             'Gartenpflege',
-            'Rollrasen verlegen',
+            'Rollrasenverlegung',
+            'Heckenschnitt'
         ],
-        mapUrl:
-            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10537.765!2d8.4735!3d48.9264!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479709f9f9f9f9f9%3A0x0!2sWaldbronn!5e0!3m2!1sde!2sde!4v1234567890',
+        mapUrl: 'https://www.google.com/maps?q=Waldbronn,+Baden-W%C3%BCrttemberg&output=embed',
+        latitude: 48.9264,
+        longitude: 8.4735
     },
     {
         city: 'Landau',
@@ -226,33 +216,32 @@ export const locations: LocationData[] = [
         postalCode: '76829',
         region: 'Rheinland-Pfalz',
         description:
-            'Zaunbau und Garten- & Landschaftsbau in Landau in der Pfalz und der gesamten Südpfalz. Hochwertige Doppelstabmattenzäune, Gabionen und Pflasterarbeiten zu fairen Festpreisen.',
+            'Für Landau in der Pfalz und die Südpfalz übernehmen wir Zaunbau, Doppelstabmattenzäune, Gabionen, Sichtschutz und Pflasterarbeiten.',
         landmarks: [
             'Landau Innenstadt',
             'Wollmesheimer Höhe',
             'Horst-Siedlung',
             'Queichheim',
-            'Südpfalz-Region',
+            'Südpfalz-Region'
         ],
         services: [
-            'Zaunbau Landau',
+            'Zaunbau',
             'Doppelstabmattenzäune',
-            'Industrie- & Gartenzäune',
-            'Pflasterarbeiten & Hofeinfahrten',
+            'Garten- und Industriezäune',
+            'Pflasterarbeiten und Hofeinfahrten',
             'Gartenumgestaltung',
-            'Sichtschutz & Tore',
+            'Sichtschutz und Tore'
         ],
-        mapUrl:
-            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10537.765!2d8.1167!3d49.1986!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479659f9f9f9f9f9%3A0x0!2sLandau!5e0!3m2!1sde!2sde!4v1234567890',
-    },
+        mapUrl: 'https://www.google.com/maps?q=Landau+in+der+Pfalz,+Rheinland-Pfalz&output=embed',
+        latitude: 49.1986,
+        longitude: 8.1167
+    }
 ];
 
-// Helper function to get location by slug
 export const getLocationBySlug = (slug: string): LocationData | undefined => {
     return locations.find((loc) => loc.slug === slug);
 };
 
-// Helper function to get all location slugs (for routing)
 export const getLocationSlugs = (): string[] => {
     return locations.map((loc) => loc.slug);
 };
