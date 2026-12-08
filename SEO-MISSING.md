@@ -18,6 +18,17 @@ Stand: 2026-12-08
 - `npm run build` fails if a route is missing a title, description, canonical,
   exactly one H1, indexable robots meta, or if the sitemap drifts from the routes.
 
+## Deployment status (2026-12-08)
+
+- Published to the `gh-pages` branch and verified live.
+- 105 of 105 routes return HTTP 200 with a prerendered title, description,
+  canonical, indexable robots meta and exactly one H1.
+- `sitemap.xml`, `sitemap-images.xml`, `robots.txt` and `llms.txt` are live.
+- 105 URLs were submitted to IndexNow (Bing/Yandex/Seznam) and accepted.
+- Google already shows the home page in its index. The remaining pages are now
+  crawlable as static HTML and are waiting for Google's next crawl.
+- `npm run verify:live` repeats the full live check at any time.
+
 ## Manual steps that still require account access
 
 These cannot be completed by code alone and must be done in the respective
