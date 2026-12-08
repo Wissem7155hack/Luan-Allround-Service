@@ -32,6 +32,12 @@ class AnalyticsService {
     init() {
         if (typeof window === 'undefined') return;
 
+        // The GA snippet in index.html already initializes gtag. Avoid adding a
+        // second, conflicting script on every client-side mount.
+        if (typeof window.gtag === 'function') {
+            return;
+        }
+
         // Load gtag.js script
         const script = document.createElement('script');
         script.async = true;
@@ -153,8 +159,7 @@ class AnalyticsService {
     }
 }
 
-// Initialize with your Google Analytics 4 Measurement ID
-// Replace 'G-XXXXXXXXXX' with your actual GA4 Measurement ID
-const analytics = new AnalyticsService('G-XXXXXXXXXX');
+// Google Analytics 4 Measurement ID (same property as the snippet in index.html).
+const analytics = new AnalyticsService('G-6JQMXK1MN0');
 
 export default analytics;
