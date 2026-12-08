@@ -100,7 +100,7 @@ const LocationPage: React.FC<LocationPageProps> = ({ location }) => {
         <div className="min-h-screen bg-stone-50">
             <SEOHead
                 title={`Zaunbau & Gartenbau ${location.city} | Luan Allround Service`}
-                description={`Zaunbau, Pflasterarbeiten, Terrassenbau und Gartenpflege in ${location.city} (${location.postalCode}). Kostenlose Beratung und unverbindliches Angebot: 0176 47999118.`}
+                description={`Zaunbau, Pflasterarbeiten, Terrassenbau und Gartenpflege in ${location.city} (${location.postalCode}). Persönliche Beratung und unverbindliches Angebot: 0176 47999118.`}
                 keywords={`Zaunbau ${location.city}, Gartenbau ${location.city}, Doppelstabmattenzaun ${location.city}, Gartenpflege ${location.city}, Pflasterarbeiten ${location.city}, Terrassenbau ${location.city}`}
                 canonical={pageUrl}
                 schema={locationSchema}

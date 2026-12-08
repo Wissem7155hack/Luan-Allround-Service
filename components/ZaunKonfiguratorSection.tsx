@@ -63,8 +63,8 @@ const ZaunKonfiguratorSection: React.FC = () => {
                   <Check size={18} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-sm text-white">Kostenloses Vor-Ort-Aufmaß</h4>
-                  <p className="text-xs text-gray-400 mt-0.5">Planung mit 1 Klick übermitteln für ein Festpreisangebot.</p>
+                  <h4 className="font-bold text-sm text-white">Vor-Ort-Aufmaß</h4>
+                  <p className="text-xs text-gray-400 mt-0.5">Planung mit 1 Klick übermitteln und unverbindlich anfragen.</p>
                 </div>
               </div>
             </div>
@@ -134,7 +134,7 @@ const ZaunKonfiguratorSection: React.FC = () => {
 
                 {/* Quick Info Footer */}
                 <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
-                  <span>✓ 100% Kostenlos</span>
+                  <span>✓ Unverbindlich</span>
                   <span>✓ Ohne Anmeldung</span>
                   <span>✓ Sofortiges Aufmaß</span>
                 </div>

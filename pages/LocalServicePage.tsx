@@ -50,8 +50,8 @@ const LocalServicePage: React.FC<LocalServicePageProps> = ({ service: propServic
 
     const title = `${formattedService} ${formattedCity} | Luan Allround Service`;
     const description = serviceData
-        ? `${serviceData.description} in ${formattedCity}. Kostenlose Beratung und unverbindliches Angebot: 0176 47999118.`
-        : `${formattedService} in ${formattedCity}: Luan Allround Service. Kostenlose Beratung und unverbindliches Angebot: 0176 47999118.`;
+        ? `${serviceData.description} in ${formattedCity}. Persönliche Beratung und unverbindliches Angebot: 0176 47999118.`
+        : `${formattedService} in ${formattedCity}: Luan Allround Service. Persönliche Beratung und unverbindliches Angebot: 0176 47999118.`;
 
     const cityFaq = {
         question: `Arbeitet Luan Allround Service auch in ${formattedCity}?`,

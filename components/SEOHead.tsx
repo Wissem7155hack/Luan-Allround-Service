@@ -33,7 +33,7 @@ const breadcrumbLabels: Record<string, string> = {
 
 const SEOHead: React.FC<SEOHeadProps> = ({
     title = 'Garten- & Landschaftsbau Kuppenheim | Luan Allround Service',
-    description = 'Luan Allround Service: Garten- und Landschaftsbau, Zaunbau, Pflasterarbeiten und Terrassenbau in Kuppenheim, Rastatt und Umgebung. Kostenlose Beratung: 0176 47999118.',
+    description = 'Luan Allround Service: Garten- und Landschaftsbau, Zaunbau, Pflasterarbeiten und Terrassenbau in Kuppenheim, Rastatt und Umgebung. Persönliche Beratung: 0176 47999118.',
     keywords = 'Gartenbau Kuppenheim, Garten- und Landschaftsbau Kuppenheim, Pflasterarbeiten Rastatt, Zaunbau Kuppenheim, Terrassenbau Rastatt, Doppelstabmattenzaun Rastatt, Gartenpflege Kuppenheim',
     canonical,
     ogImage = `${BASE_URL}/images/logo_resized.png`,

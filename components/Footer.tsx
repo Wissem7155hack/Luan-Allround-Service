@@ -132,7 +132,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-lg font-serif mb-6 text-gold-500">Vernetzen &amp; Anfragen</h3>
             <p className="text-xs text-gray-400 mb-4">
-              Kostenlose Vor-Ort-Beratung in Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und Umgebung.
+              Persönliche Vor-Ort-Beratung in Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und Umgebung.
             </p>
             <div className="flex space-x-3 mb-6">
               <a
@@ -168,7 +168,7 @@ const Footer: React.FC = () => {
               to="/kontakt"
               className="inline-block px-5 py-2.5 bg-gold-500 hover:bg-gold-600 text-earth-900 font-bold text-xs uppercase tracking-wider rounded transition-all"
             >
-              Kostenloses Angebot
+              Unverbindliches Angebot
             </Link>
           </div>
         </div>

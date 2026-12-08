@@ -261,7 +261,7 @@ const ContactForm = () => {
     <>
       <div className="bg-black p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-md mx-auto lg:mx-0">
         <h3 className="text-2xl md:text-3xl font-black text-white text-center mb-6 md:mb-8 uppercase font-sans">
-          Kostenfreie Beratung
+          Persönliche Beratung
         </h3>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -642,7 +642,7 @@ const Hero = () => {
         </div>
         <div className="text-center mt-4">
           <h2 className="text-2xl md:text-3xl font-black text-earth-900 mb-6 uppercase font-sans">
-            KOSTENFREIE BERATUNG
+            PERSÖNLICHE BERATUNG
           </h2>
           <ContactFormMobile />
         </div>
@@ -1114,7 +1114,7 @@ const HomePage = () => (
   <>
     <SEOHead
       title="Garten- & Landschaftsbau Kuppenheim | Luan Allround Service"
-      description="Garten- und Landschaftsbau, Zaunbau, Pflasterarbeiten und Terrassenbau in Kuppenheim, Rastatt und Umgebung. Kostenlose Beratung: 0176 47999118."
+      description="Garten- und Landschaftsbau, Zaunbau, Pflasterarbeiten und Terrassenbau in Kuppenheim, Rastatt und Umgebung. Persönliche Beratung: 0176 47999118."
       keywords="Zaun in Kuppenheim, Zaun Kuppenheim, Zaunbau in Kuppenheim, Zaun Rastatt, Zaunbau in der Nähe, Allrounder, Zaun, Zaunbau Landau, Doppelstabmattenzaun, Zäune Rastatt 76437, Zaunbauer in der Nähe, Zäune Waldbronn 76337, Zaunbau"
       canonical="https://luan-allround-service.de/"
     />
@@ -1166,7 +1166,7 @@ const ServicesPage = () => (
   <>
     <SEOHead
       title="Leistungen: Zaunbau, Pflasterarbeiten & Gartenpflege | Luan Allround Service"
-      description="Zaunbau, Pflasterarbeiten, Terrassenbau, Gartenpflege und Rasenpflege in Kuppenheim, Rastatt und Umgebung. Kostenlose Beratung: 0176 47999118."
+      description="Zaunbau, Pflasterarbeiten, Terrassenbau, Gartenpflege und Rasenpflege in Kuppenheim, Rastatt und Umgebung. Persönliche Beratung: 0176 47999118."
       keywords="Zaunbau Kuppenheim, Gartenpflege Kuppenheim, Rasenmähen Rastatt, Heckenschnitt Baden-Baden, Terrassenreinigung Karlsruhe, Pflasterarbeiten Kuppenheim, Hochdruckreinigung, Gartenbau Dienstleistungen"
       schema={servicesPageSchema}
     />
