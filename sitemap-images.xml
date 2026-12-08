@@ -1,57 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-
-  <!-- Homepage Images -->
   <url>
-    <loc>https://www.luan-allround-service.de/</loc>
+    <loc>https://luan-allround-service.de/</loc>
     <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/logo.png</image:loc>
-      <image:title>Luan Allround Service Logo</image:title>
-      <image:caption>Ihr Partner für Garten- und Landschaftsbau in Kuppenheim</image:caption>
+      <image:loc>https://luan-allround-service.de/images/grass.jpg</image:loc>
+      <image:title>Luan Allround Service – grass</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/logo_resized.png</image:loc>
-      <image:title>Luan Allround Service</image:title>
+      <image:loc>https://luan-allround-service.de/images/house.jpeg</image:loc>
+      <image:title>Luan Allround Service – house</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/10.jpeg</image:loc>
-      <image:title>Zaunbau Referenzprojekt</image:title>
-      <image:caption>Professionelle Zaunmontage mit Sichtschutz</image:caption>
+      <image:loc>https://luan-allround-service.de/images/logo.png</image:loc>
+      <image:title>Luan Allround Service – logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/logo_resized.png</image:loc>
+      <image:title>Luan Allround Service – logo resized</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/pruining.png</image:loc>
+      <image:title>Luan Allround Service – pruining</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/SERVICES.png</image:loc>
+      <image:title>Luan Allround Service – SERVICES</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/turf.png</image:loc>
+      <image:title>Luan Allround Service – turf</image:title>
     </image:image>
   </url>
-  
-  <!-- Gallery / Projects Images -->
   <url>
-    <loc>https://www.luan-allround-service.de/gallery</loc>
+    <loc>https://luan-allround-service.de/projekte/</loc>
     <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/1.jpeg</image:loc>
-      <image:title>Gartenneuanlage Kuppenheim</image:title>
+      <image:loc>https://luan-allround-service.de/images/after.jpeg</image:loc>
+      <image:title>Luan Allround Service – after</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/2.jpeg</image:loc>
-      <image:title>Pflasterarbeiten Einfahrt</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/3.jpeg</image:loc>
-      <image:title>Terrassenbau Naturstein</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/6.jpeg</image:loc>
-      <image:title>Doppelstabmattenzaun Anthrazit</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/8.jpeg</image:loc>
-      <image:title>Sichtschutzzaun Montage</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/12.jpeg</image:loc>
-      <image:title>Gartenpflege Rasenschnitt</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.luan-allround-service.de/images/15.jpeg</image:loc>
-      <image:title>Heckenschnitt Formgehölz</image:title>
+      <image:loc>https://luan-allround-service.de/images/before.jpeg</image:loc>
+      <image:title>Luan Allround Service – before</image:title>
     </image:image>
   </url>
-
+  <url>
+    <loc>https://luan-allround-service.de/galerie/</loc>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/1.jpeg</image:loc>
+      <image:title>Luan Allround Service – 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/10.jpeg</image:loc>
+      <image:title>Luan Allround Service – 10</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/11.jpeg</image:loc>
+      <image:title>Luan Allround Service – 11</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/12.jpeg</image:loc>
+      <image:title>Luan Allround Service – 12</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/15.jpeg</image:loc>
+      <image:title>Luan Allround Service – 15</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/16.jpeg</image:loc>
+      <image:title>Luan Allround Service – 16</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/17.jpeg</image:loc>
+      <image:title>Luan Allround Service – 17</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/18.jpeg</image:loc>
+      <image:title>Luan Allround Service – 18</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/19.jpeg</image:loc>
+      <image:title>Luan Allround Service – 19</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/2.jpeg</image:loc>
+      <image:title>Luan Allround Service – 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/3.jpeg</image:loc>
+      <image:title>Luan Allround Service – 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/4.jpeg</image:loc>
+      <image:title>Luan Allround Service – 4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/5.jpeg</image:loc>
+      <image:title>Luan Allround Service – 5</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/6.jpeg</image:loc>
+      <image:title>Luan Allround Service – 6</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/7.jpeg</image:loc>
+      <image:title>Luan Allround Service – 7</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/8.jpeg</image:loc>
+      <image:title>Luan Allround Service – 8</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://luan-allround-service.de/images/9.jpeg</image:loc>
+      <image:title>Luan Allround Service – 9</image:title>
+    </image:image>
+  </url>
 </urlset>
