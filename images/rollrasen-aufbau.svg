@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Aufbau einer Rollrasenfläche im Querschnitt</title>
+  <desc id="desc">Schematische Darstellung: Rollrasensode auf zehn bis fünfzehn Zentimetern Oberboden, darunter der gewachsene Unterboden.</desc>
+  <rect width="800" height="520" fill="#faf8f3"/>
+  <path d="M40 190 L760 190 L760 250 L40 250 Z" fill="#d9cfb6"/>
+  <path d="M40 250 L760 250 L760 390 L40 390 Z" fill="#bfae8c"/>
+  <path d="M40 390 L760 390 L760 470 L40 470 Z" fill="#a89a7d"/>
+  <rect x="40" y="170" width="720" height="40" fill="#5f7d3f"/>
+  <path d="M40 170 Q60 150 80 170 Q100 150 120 170 Q140 150 160 170 Q180 150 200 170 Q220 150 240 170 Q260 150 280 170 Q300 150 320 170 Q340 150 360 170 Q380 150 400 170 Q420 150 440 170 Q460 150 480 170 Q500 150 520 170 Q540 150 560 170 Q580 150 600 170 Q620 150 640 170 Q660 150 680 170 Q700 150 720 170 Q740 150 760 170 L760 190 L40 190 Z" fill="#6f8f4a"/>
+  <g stroke="#4f6b34" stroke-width="1" opacity="0.6">
+    <line x1="90" y1="170" x2="94" y2="150"/><line x1="150" y1="170" x2="146" y2="152"/>
+    <line x1="230" y1="170" x2="234" y2="150"/><line x1="310" y1="170" x2="306" y2="152"/>
+    <line x1="390" y1="170" x2="394" y2="150"/><line x1="470" y1="170" x2="466" y2="152"/>
+    <line x1="550" y1="170" x2="554" y2="150"/><line x1="630" y1="170" x2="626" y2="152"/>
+    <line x1="710" y1="170" x2="714" y2="150"/>
+  </g>
+  <g stroke="#cfc3a8" stroke-width="2.5" stroke-dasharray="7 6">
+    <line x1="40" y1="250" x2="760" y2="250"/>
+    <line x1="40" y1="390" x2="760" y2="390"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#2f2b22">
+    <text x="540" y="150">Rollrasen (Sode)</text>
+    <text x="540" y="300">Oberboden, 10–15 cm</text>
+    <text x="540" y="430">gewachsener Unterboden</text>
+  </g>
+  <g stroke="#2f2b22" stroke-width="1.5">
+    <line x1="534" y1="144" x2="500" y2="178"/>
+    <line x1="534" y1="294" x2="548" y2="294"/>
+    <line x1="534" y1="424" x2="548" y2="424"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#6b6350">
+    <text x="50" y="450">durchwurzelbarer, lockerer Boden</text>
+    <text x="50" y="474">kein Bauschutt, keine Staunässe</text>
+  </g>
+  <line x1="40" y1="500" x2="760" y2="500" stroke="#d8d2c4" stroke-width="1"/>
+  <text x="40" y="518" font-family="Arial, sans-serif" font-size="13" fill="#6b6350">Schematische Darstellung, nicht maßstabsgetreu.</text>
+</svg>
