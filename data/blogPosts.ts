@@ -5,6 +5,10 @@ import img3 from '../images/3.jpeg';
 import img9 from '../images/9.jpeg';
 import img10 from '../images/10.jpeg';
 import img18 from '../images/18.jpeg';
+import img1 from '../images/1.jpeg';
+import img4 from '../images/4.jpeg';
+import img5 from '../images/5.jpeg';
+import img11 from '../images/11.jpeg';
 import afterImg from '../images/after.jpeg';
 
 // Factual German guides. No prices, no invented customer stories, no unverified case studies.
@@ -313,6 +317,136 @@ export const blogPosts: BlogPost[] = [
             { question: 'Was passiert bei der Vor-Ort-Besichtigung?', answer: 'Länge und Verlauf werden aufgemessen, Untergrund, Zugang und Nutzung werden geprüft. Daraus ergeben sich Material, Pfostenstellung, Gründung und Tore für das Angebot.' },
             { question: 'Wie lange dauert eine Zaunmontage?', answer: 'Das hängt von Länge, Untergrund und Toranlage ab. Ein überschaubarer Gartenzaun ist häufig an einem bis zwei Arbeitstagen montiert; die Aushärtungszeit der Fundamente kommt hinzu.' },
             { question: 'Kann ich meinen Zaunverlauf vorher im 3D-Planer skizzieren?', answer: 'Ja. Im Online-Planer lassen sich Zaunverlauf, Höhen, Farben, Tore und Sichtschutz skizzieren und die Planung anschließend als Anfrage übermitteln. Das ersetzt kein Aufmaß vor Ort, erleichtert aber die Abstimmung.' }
+        ]
+    },
+    {
+        id: '9',
+        slug: 'zaunpfosten-setzen-punktfundament-anleitung',
+        title: 'Zaunpfosten setzen: Punktfundament Schritt für Schritt',
+        excerpt: 'Frostfreie Gründung statt wackeliger Pfosten: Grube, Kiesbett, Ausrichtung und Aushärtezeit beim Einbetonieren von Zaunpfosten erklärt.',
+        date: '2026-12-13',
+        image: img1,
+        story: [
+            'Ein Zaun steht und fällt mit seinen Pfosten. Wer sie nur flach in die Erde setzt, erlebt nach dem ersten Winter oft eine Überraschung: Frost hebt den Boden an, und der Zaun arbeitet, bis nichts mehr richtig gerade steht. Deshalb setzt man Pfosten hierzulande in ein frostfreies Fundament, meistens als einzelnes Punktfundament aus Beton. Die Grube sollte tiefer als die Frostgrenze sein. Unten kommt eine Schicht Kies oder Schotter hinein, darauf wird der Pfosten gestellt und dann mit Beton aufgefüllt. Wichtig ist die Ausrichtung: Prüfen Sie jeden Pfosten mit der Wasserwaage und einer gespannten Schnur, solange der Beton noch nicht fest ist. Kleine Korrekturen gehen am Anfang noch, später kaum mehr. Danach muss der Beton in Ruhe aushärten, den Zaun sollten Sie also nicht gleich mit dem ganzen Gewicht der Matten belasten.',
+            'Zuerst wird die Grube ausgehoben. Üblich sind etwa 80 Zentimeter Tiefe, damit das Fundament unterhalb der Frostgrenze liegt. In rauen Gegenden oder bei lockerem Boden kann es etwas tiefer sein. Die Grube sollte nur wenig breiter als nötig ausfallen, sonst hält der Pfosten später nicht gut. Wenn Sie viele Pfosten setzen, spannen Sie am besten zuerst eine Schnur entlang der geplanten Linie und messen die Abstände aus, statt sie von Pfosten zu Pfosten zu schätzen.',
+            'Auf den Boden der Grube kommt Kies oder Schotter. Darauf steht der Pfosten, danach wird Beton eingefüllt. Dafür eignet sich erdfeuchter Beton, der mit wenig Wasser angerührt wird und sich gerade noch verdichten lässt. Füllen Sie ihn in mehreren Lagen ein und stoßen Sie mit einer Latte nach, damit keine Hohlräume bleiben. Die Höhe des Pfostens sollten Sie gleich zu Beginn einstellen, denn später ist das nur schwer zu ändern.',
+            'Die häufigsten Fehler passieren in den ersten Minuten. Die Grube ist zu flach, der Pfosten steht bloß in der Erde oder die Ausrichtung wird erst geprüft, wenn der Beton schon fest ist. Auch zu nasser Beton kann Probleme machen: Er sackt ab, und der Pfosten verrutscht. Nehmen Sie sich daher für jeden Pfosten etwas Zeit, auch wenn das bei vielen Pfosten anstrengend wird.',
+            'Wie lange der Beton aushärten muss, hängt von der Betonart, dem Wetter und der Temperatur ab. Halten Sie sich an die Angaben des Herstellers und belasten Sie den Zaun erst, wenn das Fundament genug trägt. Danach kommen Pfostenkappen auf die Pfosten. Sie schützen das Profil vor Wasser und sehen zudem ordentlich aus.'
+        ],
+        tips: [
+            { title: 'Schnur zuerst, Pfosten danach', description: 'Spannen Sie eine Schnur entlang des Zaunverlaufs und messen Sie alle Abstände aus, bevor Sie die erste Grube ausheben. So bleibt die Linie gerade und kein Feld wird zu schmal.' },
+            { title: 'Jeden Pfosten einzeln ausrichten', description: 'Wasserwaage und Schnur gehören zu jedem Pfosten, solange der Beton weich ist. Spätere Korrekturen sind praktisch unmöglich.' },
+            { title: 'Erdfeucht statt flüssig betonieren', description: 'Wenig Wasser, schichtweise gefüllt und gut verdichtet: So sackt der Beton nicht ab und der Pfosten behält seine Position.' }
+        ],
+        qa: [
+            { question: 'Wie tief sollten Zaunpfosten einbetoniert werden?', answer: 'Üblich sind etwa 80 Zentimeter, damit das Fundament unter der Frostgrenze liegt. Bei lockerem Boden oder rauer Lage darf es mehr sein. Entscheidend ist, dass der Pfosten frostfrei und standsicher gegründet ist.' },
+            { question: 'Wie lange muss Beton aushärten, bevor der Zaun montiert wird?', answer: 'Das hängt von Betonart, Witterung und Temperatur ab. Halten Sie sich an die Herstellerangaben und belasten Sie die Pfosten erst, wenn das Fundament tragfähig ist.' },
+            { question: 'Was kommt auf den Grund der Grube?', answer: 'Eine Lage Kies oder Schotter als Drainage und Auflage. Darauf steht der Pfosten, dann wird mit Beton aufgefüllt.' },
+            { question: 'Kann ich Pfosten auch nur in Erde setzen?', answer: 'Bei leichten Zäunen und geschützten Lagen wird das manchmal gemacht, der Pfosten arbeitet dann aber mit Frost und Nässe. Ein frostfreies Punktfundament hält dauerhaft deutlich zuverlässiger.' }
+        ]
+    },
+    {
+        id: '10',
+        slug: 'doppelstabmattenzaun-montieren-anleitung',
+        title: 'Doppelstabmattenzaun montieren: So wird aus Pfosten ein Zaun',
+        excerpt: 'Matten ausrichten, Abstände planen, kürzen und sicher befestigen: die Montage eines Doppelstabmattenzauns Schritt für Schritt erklärt.',
+        date: '2026-12-13',
+        image: img5,
+        story: [
+            'Die Pfosten stehen fest und sind ausgerichtet, jetzt sind die Matten dran. Viel Werkzeug brauchen Sie dafür nicht: einen Akkuschrauber oder eine Ratsche mit den passenden Aufsätzen, eine Wasserwaage, Schnur, Maßband und einen Gummihammer. Mit Klemmen oder Haltern werden die Matten an den Pfosten befestigt. Wichtig ist die Reihenfolge: erst ausrichten und dann festziehen.',
+            'Fangen Sie beim ersten Feld an und richten Sie es möglichst genau aus. Die Matte soll waagerecht hängen, die Oberkante eine gerade Linie ergeben. Spannen Sie eine Schnur von Pfosten zu Pfosten, so bleibt die Höhe über den ganzen Verlauf gleich. Ziehen Sie die Schrauben zunächst nur locker an, solange die Ausrichtung noch nicht stimmt. Mit dem Gummihammer lassen sich kleine Höhenunterschiede ausgleichen, ohne gleich die Beschichtung zu beschädigen.',
+            'Die Abstände richten sich nach der Mattenbreite. Übliche Matten sind etwa 2500 Millimeter breit, trotzdem sollten Sie Ihre Matten nachmessen, bevor die Pfosten gesetzt werden. Passt der Pfostenabstand nicht zur Matte, bleibt am Zaunende womöglich nur ein schmaler Streifen übrig, der sich umständlich schneiden lässt. Planen Sie die Felder deshalb vom ersten Pfosten an durch und lassen Sie am Ende bewusst Platz für eine Toröffnung oder ein passendes Abschlussstück.',
+            'Nicht jede Matte passt ohne Kürzen. An Ecken, Toren und am Zaunende muss sie oft angepasst werden. Dafür eignen sich eine Stabmattenzange oder ein Bolzenschneider, bei Stahlmatten auch eine Trennscheibe. Tragen Sie Schutzbrille und Handschuhe. Wird eine beschichtete Matte geschnitten, liegt der Stahl offen. Die Schnittkante sollte mit geeignetem Korrosionsschutz behandelt werden, sonst kann sie mit der Zeit rosten.',
+            'Zum Schluss alle Schrauben gleichmäßig festziehen, aber nicht mit Gewalt. Sonst können Gewinde oder Halter Schaden nehmen. Kontrollieren Sie den Verlauf noch einmal mit der Schnur, setzen Sie die Pfostenkappen auf und lassen Sie die geplante Toröffnung frei. Zwischen Zaununterkante und Boden sollten ein paar Zentimeter Luft bleiben, damit Wasser abfließen kann und der Rasenmäher nicht ständig an den Drähten hängen bleibt.'
+        ],
+        tips: [
+            { title: 'Erstes Feld als Referenz', description: 'Richten Sie das erste Feld besonders genau aus. Alle weiteren Felder übernehmen Höhe und Linie von diesem Anfang.' },
+            { title: 'Erst locker, dann fest', description: 'Schrauben erst festziehen, wenn Matte und Schnur stimmen. Wer zu früh fest zieht, korrigiert später mit Gewalt und beschädigt Halter.' },
+            { title: 'Schnittkanten schützen', description: 'Geschnittene, beschichtete Matten an der Schnittkante mit Korrosionsschutz behandeln. Offener Stahl rostet sonst von der Schnittfläche her.' }
+        ],
+        qa: [
+            { question: 'Welcher Pfostenabstand passt zu Doppelstabmatten?', answer: 'Der Abstand richtet sich nach der tatsächlichen Mattenbreite, übliche Matten sind etwa 2500 Millimeter breit. Messen Sie vor dem Setzen der Pfosten nach und planen Sie die Felder vom ersten Pfosten an durch.' },
+            { question: 'Womit werden die Matten an den Pfosten befestigt?', answer: 'Mit Befestigungsklemmen oder Haltern, die an den Pfosten geschraubt werden. Erst ausrichten, dann gleichmäßig festziehen.' },
+            { question: 'Kann man eine Matte für Ecken und Tore kürzen?', answer: 'Ja, mit Stabmattenzange, Bolzenschneider oder Trennscheibe. Tragen Sie Schutzbrille und Handschuhe und schützen Sie die Schnittkante vor Rost.' },
+            { question: 'Wie viel Luft sollte unter dem Zaun bleiben?', answer: 'Einige Zentimeter Bodenfreiheit sind sinnvoll, damit Wasser abfließen kann und der Rasenmäher nicht an den Drähten hängen bleibt.' }
+        ]
+    },
+    {
+        id: '11',
+        slug: 'sichtschutz-zaun-streifen-einflechten',
+        title: 'Sichtschutz am Zaun: Streifen einflechten ohne neuen Zaun',
+        excerpt: 'Mehr Privatsphäre im Garten: Sichtschutzstreifen in Doppelstabmatten einflechten, Materialarten und der wichtige Punkt Windlast.',
+        date: '2026-12-13',
+        image: img11,
+        story: [
+            'Viele Hausbesitzer mögen ihren Doppelstabmattenzaun, wünschen sich aber ein bisschen mehr Privatsphäre. Dafür muss kein neuer Zaun her. Sichtschutzstreifen aus Kunststoff werden einfach in die vorhandene Matte eingeflochten. So wird aus dem offenen Gartenzaun eine geschlossene und ruhigere Fläche, Licht und Luft kommen aber weiterhin durch.',
+            'Es gibt verschiedene Möglichkeiten. Die üblichen Streifen bestehen meist aus Polypropylen oder Polyethylen und werden passend zur Zaunhöhe angeboten. Rollenware können Sie selbst zuschneiden und mit Kabelbindern oder Klammern befestigen. Holzpaneele und Weidenmatten wirken natürlicher, sie sind allerdings schwerer und fangen deutlich mehr Wind ab.',
+            'Beim Einflechten fangen Sie oben an der Matte an und arbeiten sich nach unten vor. Jeder Streifen verläuft abwechselnd über und unter den senkrechten Drähten. Ziehen Sie die Streifen gleichmäßig stramm, aber nicht zu fest, sonst kann sich die Matte verziehen. Unten werden sie gesichert, damit sie bei Wind nicht herausrutschen. Wer sorgfältig arbeitet, braucht für ein Feld nicht viel Zeit und einzelne Streifen können später problemlos ausgetauscht werden.',
+            'Der wichtigste Punkt ist der Wind. Mit Sichtschutz wird aus dem luftigen Zaun fast eine geschlossene Wand, dadurch steigt die Windlast spürbar. Prüfen Sie deshalb, ob Pfostenabstand und Fundamente für die zusätzliche Belastung geeignet sind. Das gilt vor allem bei freistehenden Zaunabschnitten ohne Windschutz. Klären Sie auch Höhe und Grenzabstand nach den örtlichen Vorgaben, bevor Sie den Zaun vollständig blickdicht machen.',
+            'Mit der Zeit können Kunststoffstreifen durch die Sonne ausbleichen. Lockere Streifen lassen sich einfach nachziehen, zum Reinigen reichen meist Wasser und eine weiche Bürste. Nicht jeder Zaun muss auf der ganzen Länge geschlossen sein. Oft genügt Sichtschutz an der Terrasse, am Sitzplatz oder zur Straße hin. So bleibt der übrige Garten offen und luftig.'
+        ],
+        tips: [
+            { title: 'Windlast vor dem Einflechten prüfen', description: 'Geschlossener Zaun bedeutet mehr Winddruck. Pfostenabstand und Fundamente müssen zur neuen Belastung passen, sonst kippt der Zaun.' },
+            { title: 'Gleichmäßig stramm ziehen', description: 'Streifen straff, aber ohne Gewalt einweben. Zu fest gezogen verzieht sich die Matte, zu locker hängen die Streifen durch.' },
+            { title: 'Nur die Stellen schließen, die nötig sind', description: 'Terrasse, Sitzplatz und Straßenseite profitieren am meisten. Der Rest des Gartens bleibt offen und bekommt weiter Licht und Luft.' }
+        ],
+        qa: [
+            { question: 'Kann man in einen vorhandenen Doppelstabmattenzaun Sichtschutz einflechten?', answer: 'Ja. Sichtschutzstreifen aus Kunststoff werden abwechselnd über und unter die senkrechten Drähte der Matte geflochten und unten gesichert.' },
+            { question: 'Verträgt jeder Zaun Sichtschutz?', answer: 'Nicht automatisch. Der Sichtschutz erhöht die Windlast deutlich. Prüfen Sie Pfostenabstand, Pfostenstärke und Fundamente, besonders bei freistehenden Abschnitten.' },
+            { question: 'Welche Materialien gibt es für Sichtschutz am Zaun?', answer: 'Üblich sind Kunststoffstreifen und Rollenware, dazu Holzpaneele oder Weidenmatten. Holz und Weide wirken natürlicher, wiegen mehr und fangen mehr Wind ab.' },
+            { question: 'Bleiben Kunststoffstreifen lange schön?', answer: 'UV-beständige Streifen bleichen mit den Jahren langsam aus, lassen sich aber einzeln austauschen und mit Wasser und Bürste reinigen.' }
+        ]
+    },
+    {
+        id: '12',
+        slug: 'gabionen-zaun-befuellen-anleitung',
+        title: 'Gabionenwand befüllen: Aufbau, Füllung und typische Fehler',
+        excerpt: 'Drahtkorb, Distanzhalter und Steinfüllung in Lagen: So wird eine Gabionenwand aufgebaut, ohne dass sie sich aufbläht oder absackt.',
+        date: '2026-12-13',
+        image: img4,
+        story: [
+            'Eine Gabione ist ein Drahtkorb, der mit Steinen gefüllt wird. Daraus entsteht ein schwerer, stabiler Zaun, der Sichtschutz bietet und sich meist gut in den Garten einfügt. Damit die Wand dauerhaft stehen bleibt, ist weniger die Füllung entscheidend als der Untergrund. Der Korb braucht eine ebene und tragfähige Gründung, sonst sackt er womöglich auf einer Seite ab und die Steine drücken die Wände nach außen.',
+            'Zuerst wird der Verlauf abgesteckt. Als Untergrund eignet sich ein verdichteter Schotterstreifen oder ein schmales Streifenfundament aus Beton. Wie hoch eine Gabionenwand sein darf, hängt vom verwendeten System, dem Hersteller und den örtlichen Vorgaben ab. Bei höheren Wänden sollte eine Fachperson prüfen, ob alles passt, denn eine gefüllte Gabione wiegt sehr viel und übt entsprechend Druck auf den Korb aus.',
+            'Anschließend wird der Korb aufgebaut. Boden und Wände werden aufgestellt und mit Spiraldraht, Verbindern oder Klammern fest zusammengefügt. Wichtig sind auch die Distanzhalter im Inneren: Sie werden zwischen Vorder- und Rückwand eingehängt und verhindern, dass sich der Korb beim Befüllen nach außen wölbt. Ohne diese Halter wirkt die Wand schnell aufgebläht.',
+            'Bei der Befüllung bestimmen die Steine an der Außenseite das Aussehen. Große, schön geformte Steine werden von Hand an der Sichtseite platziert, kleinere Steine und Füllmaterial kommen nach innen. Gefüllt wird Schicht für Schicht. Nach jeder Lage wird das Material etwas gerüttelt oder gesetzt, damit es sich verdichtet. Die Füllung kann später noch absacken, deshalb sollte man entsprechend nachfüllen.',
+            'Zum Schluss wird der Deckel geschlossen und am Korb befestigt. Nach einigen Wochen kann weiteres Material nachgesackt sein, dann wird oben noch etwas nachgefüllt, bevor der Deckel endgültig sitzt. Frostfeste, gebrochene oder runde Steine sind üblich. Wichtig ist vor allem, dass die Körnung zum Korb passt und keine Steine durch die Maschen fallen. Mit der Zeit siedeln sich Moos und kleine Pflanzen in den Fugen an, was viele Gartenbesitzer als natürlichen Look mögen.'
+        ],
+        tips: [
+            { title: 'Untergrund vor der Füllung klären', description: 'Ebener, verdichteter Untergrund oder Streifenfundament. Eine schiefe Gründung lässt sich nach dem Befüllen nicht mehr korrigieren.' },
+            { title: 'Distanzhalter nicht vergessen', description: 'Die Halter zwischen Vorder- und Rückwand verhindern das Aufblähen des Korbes. Sie gehören bei jeder Lage an ihre Position.' },
+            { title: 'Sichtseite von Hand setzen', description: 'Die schönen Steine kommen an die Außenseite, das Füllmaterial nach innen. So sieht die fertige Wand aus wie aus einem Guss.' }
+        ],
+        qa: [
+            { question: 'Welche Steine eignen sich für Gabionen?', answer: 'Üblich sind frostfeste Steine in einer Körnung, die nicht durch die Korbmaschen fällt. Große Steine setzen die Sichtseite, kleinere füllen den Kern.' },
+            { question: 'Wie hoch darf eine Gabionenwand sein?', answer: 'Das hängt von System, Hersteller und örtlichen Vorgaben ab. Bei höheren Wänden sollte eine Fachperson Statik und Gründung prüfen.' },
+            { question: 'Warum wölbt sich mancher Gabionenkorb nach außen?', answer: 'Meist fehlen die Distanzhalter zwischen Vorder- und Rückwand oder es wurde zu schnell und ohne Verdichtung gefüllt. Halter einhängen und in Lagen füllen.' },
+            { question: 'Sackt die Füllung mit der Zeit ab?', answer: 'Ja, das ist normal. Deshalb wird schichtweise verdichtet und nach einigen Wochen oben nachgefüllt, bevor der Deckel endgültig geschlossen wird.' }
+        ]
+    },
+    {
+        id: '13',
+        slug: 'zauntor-planen-breite-anschlag-schloss',
+        title: 'Zauntor planen: Breite, Anschlagrichtung und Schloss',
+        excerpt: 'Vom Fußgängertor bis zur Einfahrt: Torbreite nach Nutzung, Öffnungsrichtung, tragfähige Torpfosten und der richtige Verschluss.',
+        date: '2026-12-13',
+        image: img1,
+        story: [
+            'Das Tor bestimmt, wie gut ein Zaun im Alltag funktioniert. Wer nur zu Fuß hindurchgeht, braucht etwas anderes als jemand, der mit dem Fahrrad, dem Rasenmäher oder dem Auto aufs Grundstück fährt. Die Breite wird deshalb nicht einfach nach Gefühl gewählt, sondern danach, was regelmäßig durch muss. Für Fußgänger und Fahrräder sind etwa ein Meter üblich, Einfahrten plant man deutlich breiter und richtet sie nach dem Fahrzeug aus.',
+            'Auch die Anschlagrichtung sollte man mitbedenken. Das Tor muss so öffnen, dass dahinter genug Platz bleibt und die Wege frei sind. Ein Tor, das nach außen auf den Gehweg schwenkt, ist in vielen Straßen eher problematisch. Öffnet es nach innen, bleibt die Verkehrsfläche frei, dafür muss der Schwenkbereich auf dem Grundstück frei von Beeten, Treppen und parkenden Fahrzeugen sein.',
+            'Die beiden Torpfosten tragen das ganze Gewicht, und zwar einseitig. Beim Öffnen zieht das Tor am Bandpfosten, mit jeder Bewegung wächst die Belastung. Deshalb werden Torpfosten meistens stärker gebaut und fester einbetoniert als normale Zaunpfosten. Bei breiten Toren hilft eine Diagonalstrebe im Rahmen, damit das Tor nicht mit der Zeit durchhängt. Schleift es am Boden, liegt es fast immer an den Pfosten oder den Bändern.',
+            'Die Bänder werden auf gleicher Höhe am Pfosten und am Torrahmen befestigt. Zwei reichen bei schmalen Toren, breite und schwere Tore bekommen drei. Wichtig ist dabei das Spiel: Das Tor soll frei schwenken, ohne zu klemmen, aber auch nicht klappern. Mit verstellbaren Bändern lässt sich die Höhe nach dem Einhängen noch ein bisschen korrigieren.',
+            'Beim Schloss kommt es darauf an, von welcher Seite man das Tor öffnet. Bei Gartentoren sind Drückerklinken üblich, oft auf beiden Seiten, damit man innen und außen öffnen kann. Ein zusätzlicher Riegel oder ein Schließblech am Pfosten hält das Tor zuverlässig zu. Wer Kinder oder Hunde hat, sollte außerdem an einen selbstschließenden Mechanismus oder einen höher liegenden Verschluss denken. Und vor allem: Messen Sie die tatsächliche Öffnung nach dem Betonieren der Pfosten noch einmal nach, bevor Sie das Tor bestellen.'
+        ],
+        tips: [
+            { title: 'Breite nach Nutzung, nicht nach Optik', description: 'Was regelmäßig durch muss, bestimmt die Torbreite: Fußgänger, Fahrrad, Mäher oder Auto. Zu schmale Tore ärgern jeden Tag.' },
+            { title: 'Schwenkbereich freihalten', description: 'Öffnungsrichtung so wählen, dass der Weg frei bleibt und kein Beet, keine Treppe und kein Fahrzeug im Weg steht.' },
+            { title: 'Öffnung nach dem Betonieren nachmessen', description: 'Erst wenn die Torpfosten stehen, ist das Maß sicher. Tor danach bestellen oder anpassen ist deutlich einfacher.' }
+        ],
+        qa: [
+            { question: 'Wie breit sollte ein Gartentor sein?', answer: 'Für Fußgänger und Fahrräder sind etwa ein Meter üblich. Einfahrten werden nach Fahrzeug und Rangierplatz deutlich breiter geplant.' },
+            { question: 'Warum brauchen Torpfosten eine stärkere Gründung?', answer: 'Das Tor hängt einseitig am Bandpfosten und belastet ihn bei jedem Öffnen. Stärkere Pfosten und festere Fundamente verhindern, dass das Tor mit der Zeit hängt.' },
+            { question: 'Soll ein Zauntor nach innen oder außen öffnen?', answer: 'Nach innen bleibt die Verkehrsfläche frei. Wichtig ist, dass der Schwenkbereich auf dem Grundstück frei bleibt und das Tor niemanden behindert.' },
+            { question: 'Was tun, wenn das Tor am Boden schleift?', answer: 'Meistens hängen die Bänder schief oder ein Pfosten hat sich bewegt. Bänder gleichmäßig einstellen und Pfostenstellung prüfen, statt am Torrahmen zu biegen.' }
         ]
     }
 ];
