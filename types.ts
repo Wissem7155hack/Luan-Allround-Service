@@ -22,6 +22,18 @@ export interface ProjectImage {
   isGenerated?: boolean;
 }
 
+export interface BlogSection {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
+}
+
+export interface BlogSource {
+  label: string;
+  url: string;
+}
+
 export interface BlogPost {
   id: string;
   slug: string;
@@ -29,9 +41,13 @@ export interface BlogPost {
   image: string | Record<string, any>;
   excerpt: string;
   date?: string;
+  updated?: string;
   story: string[];
+  sections?: BlogSection[];
   tips: { title: string; description: string }[];
   qa: { question: string; answer: string }[];
+  sources?: BlogSource[];
+  related?: string[];
 }
 
 export enum NavigationLinks {

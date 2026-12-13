@@ -1399,12 +1399,104 @@ const ContactPage = () => (
 );
 
 // Blog List Page
+// ---------------------------------------------------------------------------
+// Blog helpers
+// ---------------------------------------------------------------------------
+const sortedBlogPosts = [...blogPosts].sort((a, b) => {
+  const byDate = (b.date || '').localeCompare(a.date || '');
+  if (byDate !== 0) return byDate;
+  return Number(b.id) - Number(a.id);
+});
+
+const blogReadingMinutes = (post: BlogPost) => {
+  const text = [
+    ...post.story,
+    ...(post.sections || []).flatMap((section) => [
+      section.heading,
+      ...(section.paragraphs || []),
+      ...(section.bullets || []),
+      ...(section.table ? section.table.rows.flat() : [])
+    ]),
+    ...post.tips.flatMap((tip) => [tip.title, tip.description]),
+    ...post.qa.flatMap((item) => [item.question, item.answer])
+  ].join(' ');
+  return Math.max(2, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
+};
+
+const formatBlogDate = (value?: string) => {
+  if (!value) return '';
+  const date = new Date(`${value}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
+};
+
+const headingId = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+/** Renders plain text with [Label](/internal/path/) or [Label](https://…) links. */
+const richText = (text: string) => {
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index));
+    const [, label, href] = match;
+    parts.push(
+      href.startsWith('/') ? (
+        <Link
+          key={`rich-${key++}`}
+          to={href}
+          className="text-gold-600 underline decoration-gold-300 underline-offset-2 hover:text-gold-700"
+        >
+          {label}
+        </Link>
+      ) : (
+        <a
+          key={`rich-${key++}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-gold-600 underline decoration-gold-300 underline-offset-2 hover:text-gold-700"
+        >
+          {label}
+        </a>
+      )
+    );
+    lastIndex = match.index + match[0].length;
+  }
+  parts.push(text.slice(lastIndex));
+  return parts;
+};
+
 const BlogListPage = () => (
   <>
     <SEOHead
       title="Garten-Ratgeber & Blog | Luan Allround Service"
       description="Ratgeber zu Gartenpflege, Zaunbau, Pflasterarbeiten und Terrassenbau von Luan Allround Service in Kuppenheim. Praktische Anleitungen und Planungshinweise."
       keywords="Gartenpflege Tipps, Zaunbau Ratgeber, Gartenbau Blog, Landschaftsbau Tipps Kuppenheim, Rasen pflegen, Hecke schneiden Anleitung, Garten Ratgeber Baden-Württemberg"
+      schema={{
+        '@context': 'https://schema.org',
+        '@type': 'Blog',
+        '@id': 'https://luan-allround-service.de/blog/#blog',
+        name: 'Garten-Ratgeber von Luan Allround Service',
+        url: 'https://luan-allround-service.de/blog/',
+        inLanguage: 'de-DE',
+        publisher: { '@id': 'https://luan-allround-service.de/#business' },
+        blogPost: sortedBlogPosts.slice(0, 12).map((post) => ({
+          '@type': 'BlogPosting',
+          headline: post.title,
+          url: `https://luan-allround-service.de/blog/${post.slug}/`,
+          datePublished: post.date,
+          dateModified: post.updated || post.date
+        }))
+      }}
     />
     <PageHeader
       title="Blog & Ratgeber"
@@ -1424,7 +1516,7 @@ const BlogListPage = () => (
         </RevealOnScroll>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-          {blogPosts.map((post, index) => (
+          {sortedBlogPosts.map((post, index) => (
             <RevealOnScroll key={post.id} delay={index * 100}>
               <Link to={`/blog/${post.slug}`} className="group block">
                 <div className="bg-white border border-stone-200 hover:shadow-2xl transition-all duration-500 overflow-hidden">
@@ -1440,6 +1532,10 @@ const BlogListPage = () => (
                     <h3 className="text-xl font-serif text-earth-900 mb-3 group-hover:text-gold-500 transition-colors line-clamp-2">
                       {post.title}
                     </h3>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-gray-500 uppercase tracking-widest mb-3">
+                      <span className="inline-flex items-center gap-1"><Clock size={13} /> {blogReadingMinutes(post)} Min. Lesezeit</span>
+                      <span>{formatBlogDate(post.date)}</span>
+                    </div>
                     <p className="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-4">
                       {post.excerpt}
                     </p>
@@ -1484,6 +1580,13 @@ const BlogPostPage = () => {
     );
   }
 
+  const relatedPosts = (post.related && post.related.length > 0
+    ? post.related.map((relatedSlug) => blogPosts.find((entry) => entry.slug === relatedSlug))
+    : sortedBlogPosts.filter((entry) => entry.slug !== post.slug).slice(0, 3)
+  ).filter(Boolean) as BlogPost[];
+
+  const readingMinutes = blogReadingMinutes(post);
+
   return (
     <>
       <SEOHead
@@ -1492,7 +1595,7 @@ const BlogPostPage = () => {
         keywords={`${post.title}, Gartenbau Kuppenheim, Landschaftsbau Tipps, ${post.slug}`}
         ogImage={`https://luan-allround-service.de${post.image}`}
         articleDate={post.date}
-        articleModified={post.date}
+        articleModified={post.updated || post.date}
         articleSection="Garten- und Landschaftsbau"
         schema={{
           "@context": "https://schema.org",
@@ -1504,14 +1607,17 @@ const BlogPostPage = () => {
               "description": post.excerpt,
               "image": `https://luan-allround-service.de${post.image}`,
               "datePublished": post.date,
-              "dateModified": post.date,
-              "mainEntityOfPage": `https://luan-allround-service.de/blog/${post.slug}`,
+              "dateModified": post.updated || post.date,
+              "mainEntityOfPage": `https://luan-allround-service.de/blog/${post.slug}/`,
+              "articleSection": "Garten- und Landschaftsbau",
               "author": {
                 "@type": "Person",
                 "name": "Memedali Limani",
+                "url": "https://luan-allround-service.de/ueber-uns/",
                 "worksFor": { "@id": "https://luan-allround-service.de/#business" }
               },
               "publisher": { "@id": "https://luan-allround-service.de/#business" },
+              "isPartOf": { "@id": "https://luan-allround-service.de/blog/#blog" },
               "inLanguage": "de-DE"
             },
             {
@@ -1545,9 +1651,35 @@ const BlogPostPage = () => {
             <p className="text-gray-200 text-lg md:text-xl animate-[fadeInUp_1.2s_ease-out_forwards]">
               {post.excerpt}
             </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-300">
+              <span className="inline-flex items-center gap-2"><Clock size={16} /> {readingMinutes} Min. Lesezeit</span>
+              <span>Veröffentlicht am {formatBlogDate(post.date)}</span>
+              {post.updated && post.updated !== post.date && (
+                <span>Aktualisiert am {formatBlogDate(post.updated)}</span>
+              )}
+            </div>
           </div>
         </div>
       </div>
+
+      {post.sections && post.sections.length > 0 && (
+        <div className="bg-stone-100 border-b border-stone-200">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+            <nav aria-label="Inhaltsverzeichnis">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold-600 mb-4">Inhalt</p>
+              <ol className="grid sm:grid-cols-2 gap-x-10 gap-y-2">
+                {post.sections.map((section, index) => (
+                  <li key={section.heading} className="text-sm text-gray-700">
+                    <a href={`#${headingId(section.heading)}`} className="hover:text-gold-600 transition-colors">
+                      {index + 1}. {section.heading}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </div>
+        </div>
+      )}
 
       {/* Before/After Slider - Only for garden transformation post */}
       {post.slug === 'vorher-nachher-garten-transformation' && (
@@ -1581,11 +1713,64 @@ const BlogPostPage = () => {
             <div className="prose prose-lg max-w-none mb-12">
               {post.story.map((paragraph, index) => (
                 <p key={index} className="text-gray-700 leading-relaxed mb-6 text-base md:text-lg">
-                  {paragraph}
+                  {richText(paragraph)}
                 </p>
               ))}
             </div>
           </RevealOnScroll>
+
+          {post.sections && post.sections.length > 0 && (
+            <RevealOnScroll delay={120}>
+              <div className="max-w-none mb-12">
+                {post.sections.map((section) => (
+                  <section key={section.heading} className="mb-10 last:mb-0">
+                    <h2
+                      id={headingId(section.heading)}
+                      className="text-2xl md:text-3xl font-serif text-earth-900 mt-10 mb-4 scroll-mt-28"
+                    >
+                      {section.heading}
+                    </h2>
+                    {section.paragraphs?.map((paragraph, index) => (
+                      <p key={index} className="text-gray-700 leading-relaxed mb-5 text-base md:text-lg">
+                        {richText(paragraph)}
+                      </p>
+                    ))}
+                    {section.bullets && section.bullets.length > 0 && (
+                      <ul className="list-disc pl-6 mb-6 space-y-2 text-gray-700 text-base md:text-lg leading-relaxed">
+                        {section.bullets.map((bullet, index) => (
+                          <li key={index}>{richText(bullet)}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {section.table && (
+                      <div className="overflow-x-auto my-8 border border-stone-200">
+                        <table className="w-full text-sm md:text-base border-collapse">
+                          <thead className="bg-earth-900 text-white">
+                            <tr>
+                              {section.table.headers.map((header) => (
+                                <th key={header} className="text-left font-bold p-3 md:p-4">{header}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {section.table.rows.map((row, rowIndex) => (
+                              <tr key={rowIndex} className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-stone-50'}>
+                                {row.map((cell, cellIndex) => (
+                                  <td key={cellIndex} className="align-top p-3 md:p-4 border-t border-stone-200 text-gray-700">
+                                    {cellIndex === 0 ? <strong className="text-earth-900">{cell}</strong> : cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </section>
+                ))}
+              </div>
+            </RevealOnScroll>
+          )}
 
           {/* Tips Section */}
           <RevealOnScroll delay={200}>
@@ -1651,6 +1836,74 @@ const BlogPostPage = () => {
               </div>
             </div>
           </RevealOnScroll>
+
+          {post.sources && post.sources.length > 0 && (
+            <RevealOnScroll delay={450}>
+              <div className="mt-12 border-t border-stone-200 pt-6">
+                <h2 className="text-lg font-bold text-earth-900 mb-3">Quellen und weiterführende Hinweise</h2>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  {post.sources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-gold-600 underline decoration-gold-300 underline-offset-2 hover:text-gold-700"
+                      >
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </RevealOnScroll>
+          )}
+
+          <RevealOnScroll delay={500}>
+            <div className="mt-12 bg-stone-50 border-l-4 border-gold-500 p-6 md:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold-600 mb-2">Über den Autor</p>
+              <p className="text-xl font-serif text-earth-900 mb-2">Memedali Limani</p>
+              <p className="text-gray-700 leading-relaxed">
+                Inhaber von Luan Allround Service in Kuppenheim. Der Betrieb übernimmt Zaunbau, Gartenpflege,
+                Pflasterarbeiten und Rasenarbeiten in Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und im Umkreis
+                von 150 km. <Link to="/ueber-uns" className="text-gold-600 hover:text-gold-700 underline">Mehr über den Betrieb</Link>
+              </p>
+            </div>
+          </RevealOnScroll>
+
+          {relatedPosts.length > 0 && (
+            <RevealOnScroll delay={550}>
+              <div className="mt-16">
+                <h2 className="text-2xl md:text-3xl font-serif text-earth-900 mb-6">Weitere Ratgeber</h2>
+                <div className="grid sm:grid-cols-2 gap-6">
+                  {relatedPosts.map((relatedPost) => (
+                    <Link
+                      key={relatedPost.id}
+                      to={`/blog/${relatedPost.slug}`}
+                      className="group flex bg-stone-50 border border-stone-200 hover:border-gold-500 transition-colors overflow-hidden"
+                    >
+                      <div className="w-28 flex-shrink-0 overflow-hidden">
+                        <img
+                          src={String(relatedPost.image)}
+                          alt={relatedPost.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="py-4 pr-4 pl-4">
+                        <h3 className="font-serif text-earth-900 leading-snug group-hover:text-gold-600 transition-colors">
+                          {relatedPost.title}
+                        </h3>
+                        <p className="text-[11px] text-gray-500 mt-2 uppercase tracking-widest">
+                          {blogReadingMinutes(relatedPost)} Min. Lesezeit
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </RevealOnScroll>
+          )}
 
           {/* Call to Action */}
           <RevealOnScroll delay={600}>

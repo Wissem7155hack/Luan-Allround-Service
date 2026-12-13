@@ -175,6 +175,10 @@ const locationLines = routeEntries
     .filter((entry) => entry.route.startsWith('/standorte/'))
     .map((entry) => `- [${entry.route.split('/').pop()}](${urlForRoute(entry.route)})`);
 
+const blogSource = fs.readFileSync(path.join(root, 'data', 'blogPosts.ts'), 'utf8');
+const blogLines = [...blogSource.matchAll(/slug: '([^']+)',\s*\n\s*title: '([^']+)'/g)]
+    .map((match) => `- [${match[2]}](${SITE_URL}/blog/${match[1]}/)`);
+
 const llms = `# Luan Allround Service
 
 > Garten- und Landschaftsbau in Kuppenheim, Baden-Württemberg. Zaunbau,
@@ -201,6 +205,10 @@ ${serviceLines.join('\n')}
 ## Einsatzgebiete
 
 ${locationLines.join('\n')}
+
+## Ratgeber
+
+${blogLines.join('\n')}
 
 ## Weitere Seiten
 
