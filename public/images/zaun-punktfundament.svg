@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Punktfundament für einen Zaunpfosten im Querschnitt</title>
+  <desc id="desc">Schematische Darstellung: Zaunpfosten steht in Beton, darunter eine Kiespackung, die Gründung reicht unter die Frostgrenze.</desc>
+  <rect width="800" height="520" fill="#faf8f3"/>
+  <rect y="200" width="800" height="320" fill="#e6ddc9"/>
+  <rect x="330" y="200" width="140" height="270" fill="#d6cbb3" stroke="#b8ab90" stroke-width="2"/>
+  <rect x="330" y="430" width="140" height="40" fill="#b9b2a4" stroke="#8f8878" stroke-width="2"/>
+  <g fill="#9c9484">
+    <circle cx="350" cy="448" r="7"/><circle cx="372" cy="440" r="6"/><circle cx="394" cy="452" r="7"/>
+    <circle cx="416" cy="442" r="6"/><circle cx="438" cy="450" r="7"/><circle cx="456" cy="440" r="6"/>
+  </g>
+  <rect x="330" y="250" width="140" height="180" fill="#cfc8bb" stroke="#a89f8f" stroke-width="2"/>
+  <rect x="386" y="90" width="28" height="350" fill="#5a5a5a"/>
+  <rect x="380" y="86" width="40" height="8" fill="#3d3d3d"/>
+  <line x1="40" y1="200" x2="760" y2="200" stroke="#6b6350" stroke-width="3"/>
+  <line x1="40" y1="340" x2="760" y2="340" stroke="#8a5a3a" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="48" y="190" font-family="Arial, sans-serif" font-size="17" fill="#4a4436">Geländeoberkante</text>
+  <text x="48" y="332" font-family="Arial, sans-serif" font-size="17" fill="#8a5a3a">Frostgrenze (ca. 80 cm)</text>
+  <g stroke="#3f3a2f" stroke-width="2" fill="none">
+    <line x1="300" y1="200" x2="300" y2="470"/>
+    <path d="M292 208 L300 200 L308 208"/>
+    <path d="M292 462 L300 470 L308 462"/>
+  </g>
+  <text x="230" y="340" font-family="Arial, sans-serif" font-size="17" fill="#3f3a2f" transform="rotate(-90 230 340)">ca. 80 cm tief</text>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#2f2b22">
+    <text x="492" y="120">Zaunpfosten</text>
+    <text x="492" y="300">Beton</text>
+    <text x="492" y="455">Kies / Schotter</text>
+    <text x="492" y="230">verdichteter Boden</text>
+  </g>
+  <g stroke="#2f2b22" stroke-width="1.5" fill="none">
+    <line x1="486" y1="115" x2="418" y2="115"/>
+    <line x1="486" y1="295" x2="474" y2="295"/>
+    <line x1="486" y1="450" x2="474" y2="450"/>
+    <line x1="486" y1="225" x2="474" y2="225"/>
+  </g>
+  <rect x="40" y="480" width="720" height="1" fill="#d8d2c4"/>
+  <text x="40" y="510" font-family="Arial, sans-serif" font-size="14" fill="#6b6350">Schematische Darstellung, nicht maßstabsgetreu. Tiefe und Aufbau hängen von Boden, Zaunhöhe und Last ab.</text>
+</svg>

@@ -571,7 +571,12 @@ export const blogPosts: BlogPost[] = [
                 paragraphs: [
                     'Die Gründung entscheidet darüber, ob der Zaun nach fünf Jahren noch gerade steht. Pfosten werden in der Regel in Punktfundamenten einbetoniert, die bis unter die Frostgrenze reichen. In der Region sind dafür oft rund 80 Zentimeter Tiefe nötig; bei Hanglagen, lockerem Boden oder hohen Zäunen kann mehr erforderlich sein.',
                     'Prüfen Sie vor dem Aushub, wie der Boden beschaffen ist. Sand, Lehm und Auffüllungen verhalten sich unterschiedlich. Bei hohen Zäunen, starkem Wind oder einer Gabionenwand sollte die Gründung von einer Fachperson bemessen werden. Ein Fundament, das nur oberflächlich betoniert ist, hält keinen Frost aus.'
-                ]
+                ],
+                image: {
+                    src: '/images/zaun-punktfundament.svg',
+                    alt: 'Querschnitt eines Zaunpfostens im Punktfundament: Beton, Kiesbett und Frostgrenze',
+                    caption: 'Schema eines Punktfundaments. Die Gründung reicht unter die Frostgrenze; Tiefe und Aufbau richten sich nach Boden und Zaunhöhe.'
+                }
             },
             {
                 heading: '8. Tore und Durchgänge einplanen',
@@ -736,7 +741,12 @@ export const blogPosts: BlogPost[] = [
                 paragraphs: [
                     'Eine Hecke soll unten breiter sein als oben. Diese leicht trapezförmige Form lässt Licht bis zum Boden durch und verhindert, dass die unteren Zweige verkahlen. Wer die Seiten exakt senkrecht schneidet, nimmt der Pflanze unten das Licht und bekommt mit den Jahren eine lückige Basis.',
                     'Scharfe Werkzeuge sind wichtiger als hoher Druck. Quetschschnitte hinterlassen ausgefranste Triebe, die leichter austrocknen und Krankheitserreger aufnehmen. Bei elektrischen Heckenscheren lohnt sich ein Blick auf die Messer, bevor die Saison beginnt. Und: Nicht mehr als etwa ein Drittel des Zuwachses auf einmal entfernen.'
-                ]
+                ],
+                image: {
+                    src: '/images/hecke-schnitt-trapez.svg',
+                    alt: 'Vergleich einer trapezförmig geschnittenen Hecke mit einer senkrecht geschnittenen Hecke',
+                    caption: 'Trapezform statt senkrechter Wand: So kommt Licht bis an die Basis und die Hecke bleibt unten dicht.'
+                }
             },
             {
                 heading: 'Nester und Tiere prüfen',
@@ -813,7 +823,12 @@ export const blogPosts: BlogPost[] = [
                     'Stöße eng aneinanderlegen, ohne die Soden zu überlappen oder zu dehnen.',
                     'Die Fläche mit einer Walze oder einem Brett andrücken, damit die Wurzeln Bodenkontakt bekommen.',
                     'An Kanten und Ecken passend zuschneiden und die Soden nicht über Wege oder Beete hinausragen lassen.'
-                ]
+                ],
+                image: {
+                    src: '/images/rollrasen-aufbau.svg',
+                    alt: 'Querschnitt einer Rollrasenfläche: Sode auf Oberboden über gewachsenem Unterboden',
+                    caption: 'Der Aufbau entscheidet: Die Sode braucht ausreichend durchwurzelbaren Oberboden und einen tragfähigen Untergrund.'
+                }
             },
             {
                 heading: 'Wässern: die kritischen zwei Wochen',

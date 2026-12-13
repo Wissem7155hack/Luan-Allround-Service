@@ -1742,6 +1742,21 @@ const BlogPostPage = () => {
                         ))}
                       </ul>
                     )}
+                    {section.image && (
+                      <figure className="my-8">
+                        <img
+                          src={section.image.src}
+                          alt={section.image.alt}
+                          loading="lazy"
+                          className="w-full border border-stone-200 bg-white"
+                        />
+                        {section.image.caption && (
+                          <figcaption className="mt-3 text-sm text-gray-500">
+                            {section.image.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    )}
                     {section.table && (
                       <div className="overflow-x-auto my-8 border border-stone-200">
                         <table className="w-full text-sm md:text-base border-collapse">

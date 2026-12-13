@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Heckenschnitt: trapezförmig statt senkrecht</title>
+  <desc id="desc">Schematischer Vergleich: Eine leicht trapezförmige Hecke lässt unten Licht an die Basis, eine senkrecht geschnittene Hecke verkahlt unten.</desc>
+  <rect width="800" height="520" fill="#faf8f3"/>
+  <rect y="430" width="800" height="90" fill="#d9cfb6"/>
+  <line x1="40" y1="430" x2="760" y2="430" stroke="#6b6350" stroke-width="3"/>
+  <circle cx="120" cy="95" r="34" fill="#e0b93f"/>
+  <g stroke="#e0b93f" stroke-width="3">
+    <line x1="120" y1="38" x2="120" y2="20"/><line x1="168" y1="55" x2="182" y2="42"/>
+    <line x1="72" y1="55" x2="58" y2="42"/><line x1="180" y1="95" x2="198" y2="95"/>
+  </g>
+  <path d="M300 430 L320 160 L480 160 L500 430 Z" fill="#6f8257" stroke="#4c5c3a" stroke-width="3"/>
+  <g stroke="#4c5c3a" stroke-width="1" opacity="0.55">
+    <line x1="313" y1="360" x2="487" y2="360"/><line x1="319" y1="300" x2="481" y2="300"/>
+    <line x1="325" y1="240" x2="475" y2="240"/><line x1="330" y1="190" x2="470" y2="190"/>
+  </g>
+  <line x1="500" y1="160" x2="500" y2="430" stroke="#b0442f" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="512" y="250" font-family="Arial, sans-serif" font-size="17" fill="#b0442f">senkrecht:</text>
+  <text x="512" y="274" font-family="Arial, sans-serif" font-size="17" fill="#b0442f">unten zu wenig Licht</text>
+  <g stroke="#2f2b22" stroke-width="2" fill="none">
+    <line x1="300" y1="470" x2="500" y2="470"/>
+    <path d="M308 462 L300 470 L308 478"/>
+    <path d="M492 462 L500 470 L492 478"/>
+  </g>
+  <text x="330" y="505" font-family="Arial, sans-serif" font-size="17" fill="#2f2b22">breite Basis</text>
+  <g stroke="#2f2b22" stroke-width="2" fill="none">
+    <line x1="320" y1="130" x2="480" y2="130"/>
+    <path d="M328 122 L320 130 L328 138"/>
+    <path d="M472 122 L480 130 L472 138"/>
+  </g>
+  <text x="350" y="115" font-family="Arial, sans-serif" font-size="17" fill="#2f2b22">schmale Krone</text>
+  <text x="40" y="60" font-family="Arial, sans-serif" font-size="18" fill="#4a4436">Licht bis zum Boden</text>
+  <text x="40" y="86" font-family="Arial, sans-serif" font-size="15" fill="#6b6350">(schematisch)</text>
+</svg>
