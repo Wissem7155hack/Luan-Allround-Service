@@ -1668,10 +1668,10 @@ const BlogPostPage = () => {
             <nav aria-label="Inhaltsverzeichnis">
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold-600 mb-4">Inhalt</p>
               <ol className="grid sm:grid-cols-2 gap-x-10 gap-y-2">
-                {post.sections.map((section, index) => (
+                {post.sections.map((section) => (
                   <li key={section.heading} className="text-sm text-gray-700">
                     <a href={`#${headingId(section.heading)}`} className="hover:text-gold-600 transition-colors">
-                      {index + 1}. {section.heading}
+                      {section.heading}
                     </a>
                   </li>
                 ))}
