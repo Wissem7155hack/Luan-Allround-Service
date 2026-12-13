@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/SmartLink';
 import { MapPin, Phone, Clock, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { locations } from '../data/locations';
@@ -49,7 +49,7 @@ const LocationsIndexPage = () => {
     return (
         <>
             <SEOHead
-                title="Einsatzgebiete: Gartenbau Kuppenheim, Rastatt & Umgebung | Luan Allround Service"
+                title="Einsatzgebiete: Gartenbau in Kuppenheim, Rastatt & Region"
                 description="Luan Allround Service ist in Kuppenheim, Rastatt, Baden-Baden, Karlsruhe, Gaggenau, Bischweier, Waldbronn und Landau tätig. Zaunbau, Pflasterarbeiten und Gartenpflege."
                 canonical={pageUrl}
                 schema={schema}
@@ -81,7 +81,7 @@ const LocationsIndexPage = () => {
                     <p className="text-gray-600 max-w-3xl mx-auto text-center mb-12">
                         Wählen Sie einen Standort für Leistungen, Einsatzorte und Kontaktinformationen.
                         Bei Projekten außerhalb dieser Orte sprechen Sie uns gerne auf die Möglichkeit
-                        einer Anfahrt an.
+                        einer Anfahrt im Umkreis von bis zu ca. 150 km um Kuppenheim an.
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

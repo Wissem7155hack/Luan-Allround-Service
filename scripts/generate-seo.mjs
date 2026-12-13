@@ -11,11 +11,23 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { SITE_URL, root, routeEntries, urlForRoute } from './routes.mjs';
 
 const publicDir = path.join(root, 'public');
 const distDir = path.join(root, 'dist');
 const today = new Date().toISOString().slice(0, 10);
+
+// Use the date of the last committed change instead of the build time, so
+// <lastmod> only moves when the site actually changed. A lastmod that resets on
+// every deploy is ignored by search engines.
+let contentDate = today;
+try {
+    const fromGit = execSync('git log -1 --format=%cs HEAD', { cwd: root, encoding: 'utf8' }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fromGit)) contentDate = fromGit;
+} catch {
+    contentDate = today;
+}
 
 const escapeXml = (value) =>
     value
@@ -34,7 +46,7 @@ const sitemapEntries = routeEntries
         return [
             '  <url>',
             `    <loc>${escapeXml(loc)}</loc>`,
-            `    <lastmod>${today}</lastmod>`,
+            `    <lastmod>${contentDate}</lastmod>`,
             `    <changefreq>${entry.changefreq}</changefreq>`,
             `    <priority>${entry.priority}</priority>`,
             '  </url>'
@@ -156,12 +168,12 @@ const serviceLines = routeEntries
     .filter((entry) => /^\/[a-z]+-kuppenheim$/.test(entry.route))
     .map((entry) => {
         const name = entry.route.replace('/', '').replace('-kuppenheim', '');
-        return `- [${name}](${SITE_URL}${entry.route})`;
+        return `- [${name}](${urlForRoute(entry.route)})`;
     });
 
 const locationLines = routeEntries
     .filter((entry) => entry.route.startsWith('/standorte/'))
-    .map((entry) => `- [${entry.route.split('/').pop()}](${SITE_URL}${entry.route})`);
+    .map((entry) => `- [${entry.route.split('/').pop()}](${urlForRoute(entry.route)})`);
 
 const llms = `# Luan Allround Service
 
@@ -179,7 +191,8 @@ const llms = `# Luan Allround Service
 - Website: ${SITE_URL}/
 - Öffnungszeiten: Mo–Do 07:30–18:00, Fr 07:30–13:00, Sa 08:00–12:00
 - Einsatzgebiet: Kuppenheim, Rastatt, Baden-Baden, Karlsruhe, Gaggenau,
-  Bischweier, Waldbronn und Landau in der Pfalz
+  Bischweier, Waldbronn und Landau in der Pfalz; Anfahrt im Umkreis von
+  bis zu ca. 150 km um Kuppenheim nach Absprache
 
 ## Leistungen
 
@@ -191,13 +204,13 @@ ${locationLines.join('\n')}
 
 ## Weitere Seiten
 
-- [Leistungen](${SITE_URL}/leistungen)
-- [Projekte](${SITE_URL}/projekte)
-- [Galerie](${SITE_URL}/galerie)
-- [Ratgeber](${SITE_URL}/blog)
-- [Über uns](${SITE_URL}/ueber-uns)
-- [Kontakt](${SITE_URL}/kontakt)
-- [3D-Zaunkonfigurator](${SITE_URL}/zaun-konfigurator)
+- [Leistungen](${SITE_URL}/leistungen/)
+- [Projekte](${SITE_URL}/projekte/)
+- [Galerie](${SITE_URL}/galerie/)
+- [Ratgeber](${SITE_URL}/blog/)
+- [Über uns](${SITE_URL}/ueber-uns/)
+- [Kontakt](${SITE_URL}/kontakt/)
+- [3D-Zaunkonfigurator](${SITE_URL}/zaun-konfigurator/)
 
 ## Hinweise
 

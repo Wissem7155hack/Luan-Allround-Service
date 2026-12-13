@@ -1,8 +1,9 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './SmartLink';
 import { MapPin, Phone, Clock, CheckCircle, ArrowRight } from 'lucide-react';
 import SEOHead from './SEOHead';
 import { locations } from '../data/locations';
+import { services } from '../data/services';
 
 interface LocationData {
     city: string;
@@ -21,12 +22,8 @@ interface LocationPageProps {
     location: LocationData;
 }
 
-const coreServices = [
-    { slug: 'zaunbau', label: 'Zaunbau' },
-    { slug: 'pflasterarbeiten', label: 'Pflasterarbeiten' },
-    { slug: 'terrassenbau', label: 'Terrassenbau' },
-    { slug: 'gartenpflege', label: 'Gartenpflege' }
-];
+// All services are linked per town (not just a core subset), so every
+// service x town page is reachable from its town hub page.
 
 const LocationPage: React.FC<LocationPageProps> = ({ location }) => {
     const citySlug = location.slug || location.city.toLowerCase().replace(/\s+/g, '-');
@@ -267,13 +264,13 @@ const LocationPage: React.FC<LocationPageProps> = ({ location }) => {
                         Weitere Leistungen in {location.city}
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-                        {coreServices.map((service) => (
+                        {services.map((service) => (
                             <Link
                                 key={service.slug}
                                 to={`/${service.slug}-${citySlug}`}
                                 className="flex items-center justify-between p-4 bg-stone-50 hover:bg-gold-500 hover:text-white transition-colors font-bold text-earth-900"
                             >
-                                {service.label} {location.city}
+                                {service.name} {location.city}
                                 <ArrowRight className="w-4 h-4" />
                             </Link>
                         ))}

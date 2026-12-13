@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/SmartLink';
 import { ArrowLeft, Phone, Maximize2, Minimize2, ExternalLink } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 
@@ -10,7 +10,7 @@ const ZaunKonfiguratorPage: React.FC = () => {
       <div className="fixed inset-0 z-50 w-screen h-screen flex flex-col bg-slate-100 overflow-hidden">
         <SEOHead
           title="3D Zaunkonfigurator Kuppenheim & Rastatt | Luan Allround Service"
-          description="Planen Sie Ihren Doppelstabmattenzaun online in 3D: Maße, Farben (Anthrazit, Moosgrün, Verzinkt), Gartentore & Sichtschutzstreifen konfigurieren. Aufmaß vor Ort in Kuppenheim & Rastatt!"
+          description="Doppelstabmattenzaun online in 3D planen: Maße, Farben, Gartentore und Sichtschutzstreifen konfigurieren. Aufmaß vor Ort in Kuppenheim und Rastatt."
           keywords="3D Zaunkonfigurator, Zaunplaner online, Doppelstabmattenzaun konfigurieren, Zaunbau Kuppenheim, Zaun Rastatt, Zaunbauer in der Nähe"
           canonical="https://luan-allround-service.de/zaun-konfigurator"
         />
@@ -52,7 +52,7 @@ const ZaunKonfiguratorPage: React.FC = () => {
                 </a>
 
                 <a
-                  href="/zaun-konfigurator/index.html"
+                  href="/zaun-konfigurator/"
                   target="_blank"
                   rel="noopener noreferrer"
                   title="In neuem Tab öffnen"

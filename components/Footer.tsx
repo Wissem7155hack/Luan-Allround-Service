@@ -1,6 +1,6 @@
 import React from 'react';
 import { Facebook, Mail, Phone, MapPin, Leaf, Clock, Star, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from './SmartLink';
 
 const Footer: React.FC = () => {
   return (
@@ -132,7 +132,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-lg font-serif mb-6 text-gold-500">Vernetzen &amp; Anfragen</h3>
             <p className="text-xs text-gray-400 mb-4">
-              Persönliche Vor-Ort-Beratung in Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und Umgebung.
+              Persönliche Vor-Ort-Beratung in Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und Umgebung. Anfahrt im Umkreis von bis zu ca. 150 km um Kuppenheim nach Absprache.
             </p>
             <div className="flex space-x-3 mb-6">
               <a

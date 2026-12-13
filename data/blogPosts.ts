@@ -266,5 +266,53 @@ export const blogPosts: BlogPost[] = [
                 answer: 'Ja, beschädigte Elemente, verbogene Pfosten oder Tore können geprüft und nach Möglichkeit instand gesetzt werden. Bei größeren Schäden ist ein abschnittsweiser Austausch oft sinnvoller als eine vollständige Erneuerung.'
             }
         ]
+    },
+    {
+        id: '7',
+        slug: 'doppelstabmattenzaun-6-5-6-oder-8-6-8',
+        title: 'Doppelstabmattenzaun: 6/5/6 oder 8/6/8? Unterschiede erklärt',
+        excerpt: 'Was die Zahlen 6/5/6 und 8/6/8 bei Doppelstabmatten bedeuten, wann die schwerere Ausführung sinnvoll ist und warum Pfosten und Fundament zur Matte passen müssen.',
+        date: '2026-12-13',
+        image: img9,
+        story: [
+            'Die Bezeichnung eines Doppelstabmattenzauns beschreibt die Drahtstärken: Bei 6/5/6 verlaufen die horizontalen Drähte mit 6 mm, der vertikale Draht mit 5 mm und der zweite horizontale Draht wieder mit 6 mm. Bei 8/6/8 sind die horizontalen Drähte 8 mm stark. Die schwerere Matte ist steifer und verformt sich unter Belastung weniger.',
+            'Für einen privaten Gartenzaun mit üblicher Höhe reicht die Ausführung 6/5/6 in vielen Fällen aus. Die stärkere Variante 8/6/8 wird gewählt, wenn der Zaun höher ausfällt, frei stehend viel Wind abbekommt oder stärkeren Belastungen ausgesetzt ist, etwa an Zuwegungen, Sportflächen oder gewerblichen Grundstücken.',
+            'Entscheidend ist immer das Gesamtsystem: Pfostenprofil, Pfostenabstand und Gründung müssen zur Mattenausführung und zur geplanten Höhe passen. Hersteller geben die zulässigen Abstände vor; werden sie überschritten, leidet die Stabilität auch bei einer schweren Matte. Punktfundamente werden nach Untergrund frostsicher ausgeführt.',
+            'Beide Ausführungen sind in feuerverzinkter Oberfläche und mit Pulverbeschichtung erhältlich, zum Beispiel in Anthrazit RAL 7016 oder Moosgrün RAL 6005. Wer Sichtschutzelemente oder Tore ergänzen möchte, plant diese von Anfang an mit, weil sie Pfostenstellung und Fundamentpunkte beeinflussen.'
+        ],
+        tips: [
+            { title: 'Belastung ehrlich einschätzen', description: 'Höhe, Windlage und Nutzung entscheiden über die Ausführung. Ein freistehender, hoher Zaun braucht ein stabileres System als ein niedriger Gartenzaun zwischen Gebäuden.' },
+            { title: 'System statt Einzelteile planen', description: 'Matte, Pfosten, Befestigung und Fundament müssen zusammenpassen. Die Vorgaben des Herstellers zu Pfostenabstand und Gründung sind Teil der Planung.' },
+            { title: 'Tore gleich mitplanen', description: 'Torbreite und Anschlagart bestimmen die Pfostenstellung. Werden Tore nachträglich ergänzt, muss die Zaunlinie oft angepasst werden.' }
+        ],
+        qa: [
+            { question: 'Was ist der Unterschied zwischen 6/5/6 und 8/6/8?', answer: 'Die Zahlen nennen die Drahtstärken in Millimetern (horizontal/vertikal/horizontal). 8/6/8 hat stärkere horizontale Drähte und ist die steifere, schwerere Ausführung.' },
+            { question: 'Reicht 6/5/6 für einen Gartenzaun?', answer: 'Für einen üblichen Gartenzaun mit moderater Höhe ist 6/5/6 häufig ausreichend. Bei hohen, frei stehenden oder stark belasteten Zäunen ist 8/6/8 die stabilere Wahl.' },
+            { question: 'Kann man beide Ausführungen mischen?', answer: 'Technisch ist eine Kombination möglich, sinnvoll ist sie nur, wenn Pfosten und Befestigung darauf abgestimmt sind. Einheitliche Abschnitte lassen sich später leichter pflegen und ergänzen.' }
+        ]
+    },
+    {
+        id: '8',
+        slug: 'zaun-setzen-lassen-ablauf-aufmass-montage',
+        title: 'Zaun setzen lassen: Ablauf von Aufmaß bis Montage',
+        excerpt: 'So läuft eine Zaunmontage ab: Vor-Ort-Besichtigung und Aufmaß, Material- und Torwahl, Fundamente, Montage und die Punkte, die vorab geklärt werden sollten.',
+        date: '2026-12-13',
+        image: img3,
+        story: [
+            'Am Anfang steht die Besichtigung vor Ort. Dabei werden Länge und Verlauf des Zauns aufgemessen, Untergrund und Bodenbeschaffenheit geprüft und die Nutzung geklärt: Fußgänger, Fahrzeugzufahrt, Hanglage oder freistehende Windbelastung führen zu unterschiedlichen Anforderungen an Pfosten, Fundamente und Tore.',
+            'Danach folgen Material und Ausführung. Bei Doppelstabmattenzäunen stehen die Drahtstärken 6/5/6 oder 8/6/8, die Oberflächen und die Farben zur Wahl, zum Beispiel Anthrazit RAL 7016 oder Moosgrün RAL 6005. Sichtschutzelemente, Gabionen und Tore werden gleich mit eingeplant, weil sie die Pfostenstellung beeinflussen.',
+            'Die Pfosten werden nach Untergrund und Zaunhöhe punktuell und frostsicher einbetoniert. Erst nach ausreichender Aushärtung des Betons werden die Elemente endgültig ausgerichtet und befestigt. Bei Hanglagen wird der Verlauf an das Gelände angepasst, statt die Elemente zu verzerren.',
+            'Vor der Montage sollten außerdem die örtlichen Vorgaben geprüft sein: zulässige Höhe, Grenzabstand und kommunale Satzungen können abweichen. Nach der Montage werden Verlauf, Torfunktion und Befestigungen gemeinsam geprüft, bevor die Fläche übergeben wird.'
+        ],
+        tips: [
+            { title: 'Verlauf vorab markieren', description: 'Grenzverlauf, Tore und Zufahrten sollten vor dem Aufmaß feststehen. Änderungen nach dem Einbetonieren sind deutlich aufwendiger.' },
+            { title: 'Untergrund ehrlich benennen', description: 'Hang, verdichteter Boden, Leitungen oder alte Fundamente beeinflussen Gründung und Aufwand. Diese Punkte gehören in die Vor-Ort-Besichtigung.' },
+            { title: 'Tore als Teil des Zauns planen', description: 'Breite, Anschlagrichtung und der Platz zum Öffnen des Tores bestimmen Pfostenabstände. Ein später ergänztes Tor passt selten problemlos.' }
+        ],
+        qa: [
+            { question: 'Was passiert bei der Vor-Ort-Besichtigung?', answer: 'Länge und Verlauf werden aufgemessen, Untergrund, Zugang und Nutzung werden geprüft. Daraus ergeben sich Material, Pfostenstellung, Gründung und Tore für das Angebot.' },
+            { question: 'Wie lange dauert eine Zaunmontage?', answer: 'Das hängt von Länge, Untergrund und Toranlage ab. Ein überschaubarer Gartenzaun ist häufig an einem bis zwei Arbeitstagen montiert; die Aushärtungszeit der Fundamente kommt hinzu.' },
+            { question: 'Kann ich meinen Zaunverlauf vorher im 3D-Planer skizzieren?', answer: 'Ja. Im Online-Planer lassen sich Zaunverlauf, Höhen, Farben, Tore und Sichtschutz skizzieren und die Planung anschließend als Anfrage übermitteln. Das ersetzt kein Aufmaß vor Ort, erleichtert aber die Abstimmung.' }
+        ]
     }
 ];

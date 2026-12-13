@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './SmartLink';
 import { Sparkles, ArrowRight, Check, Eye, ShieldCheck, Ruler, Phone } from 'lucide-react';
 
 const ZaunKonfiguratorSection: React.FC = () => {

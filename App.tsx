@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation, useParams, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useParams, Navigate } from 'react-router-dom';
+import { Link } from './components/SmartLink';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import LocationPage from './components/LocationPage';
@@ -357,7 +358,7 @@ const ContactForm = () => {
             <label htmlFor="agb" className="text-xs text-gray-300">
               Ich stimme der{' '}
               <a
-                href="/datenschutz"
+                href="/datenschutz/"
                 className="text-green-500 underline hover:text-green-400 transition-colors"
                 onClick={(e) => e.stopPropagation()}
               >
@@ -514,7 +515,7 @@ const ContactFormMobile = () => {
         <div className="flex items-start gap-3 mt-4 px-1">
           <input type="checkbox" className="mt-1 accent-[#4a7c59] w-4 h-4" required id="agb-mob-inner" />
           <label htmlFor="agb-mob-inner" className="text-[11px] text-gray-500 leading-normal">
-            Ich stimme der <a href="/datenschutz" className="text-[#4a7c59] font-bold underline">Datenschutzerklärung</a> zu und erlaube die Kontaktaufnahme.
+            Ich stimme der <a href="/datenschutz/" className="text-[#4a7c59] font-bold underline">Datenschutzerklärung</a> zu und erlaube die Kontaktaufnahme.
           </label>
         </div>
 
@@ -873,26 +874,26 @@ const Testimonials = () => {
   const googleMapsUrl = "https://maps.google.com/?cid=628035682730834283";
 
   const allReviews = [
-    { name: "Matthias Schnepf", time: "vor 1 Monat", text: "Super nette Mitarbeiter und Chef. Machen Ihre Arbeiten sehr genau und professionell. Immer wieder gerne mit so einer super Firma. Haben uns einen Zaun machen lassen von 90 Metern – lief alles genau nach Plan!", rating: 5 },
-    { name: "Dieter Wolf", time: "vor 6 Monaten", text: "Die Firma erstellte um Teile unseres Vereinsgeländes einen 260 m Doppelstabmattenzaun in höchster Qualität incl. Rückbau und Entsorgung des alten Zauns. Der sehr faire Preis aus dem Angebot wurde trotz den unerwarteten Schwierigkeiten (teilweise unbekannte überwucherte Schwarzdecke, Wurzeln aus altem Baumbestand, …) eingehalten. Die Firma hielt alle zeitlichen Zusagen ein und stimmte jede Entscheidung mit uns ab. Tolle Kommunikation und fachgerechte Beratung. Wir können daher die Firma uneingeschränkt empfehlen.", rating: 5 },
-    { name: "Ralph K", time: "vor 6 Monaten", text: "Gute Firma, sehr zu empfehlen. Es wurden über 230 m Doppelstabmatten-Zaun nach Demontage des alten Zauns verbaut. Vom Angebot über Besprechungen vor Ort, der Durchführung bis zur Endabnahme alles schnell, akkurat und zur vollsten Zufriedenheit.", rating: 5 },
-    { name: "Michael K.", time: "vor 7 Monaten", text: "Unser Vorhaben, einen Doppelstabmattenzaun zu stellen wurde sehr schnell und unkompliziert umgesetzt. Sehr freundlicher Kontakt, fairer Preis und super Endergebnis. Ich kann die Firma Luan Allround Service uneingeschränkt weiterempfehlen!", rating: 5 },
-    { name: "Dennis Stoll", time: "vor 9 Monaten", text: "Die Firma ist nur zum empfehlen. Haben einen 18 Meter Zaun setzen lassen. Schnelle Terminvergabe, schnelles und sauberes Arbeiten. Top umgesetzt und super Qualität. Das 3-Mann-Team hat super zusammen gearbeitet. Jeder weiß was er zu tun hat.", rating: 5 },
-    { name: "Thomas Lindner", time: "vor 9 Monaten", text: "Einfach zusammengefasst: schnell, sauber, perfekt! Der Zaun, 35 m, wurde innerhalb von 5 Stunden gesetzt, sieht Top aus! Die Arbeiter waren sehr freundlich und höflich! Der Kontakt mit dem Chef, Herrn Limani, lief freundlich und kompetent! Danke für die schnelle Umsetzung👍😃 Das Team kann man qualitativ und preislich empfehlen!!!", rating: 5 },
-    { name: "Jana D", time: "vor 9 Monaten", text: "Schnelles Angebot erhalten, schnelle Terminvereinbarung. Alle Wünsche wurden erfüllt, schnelle, saubere und ordentliche Arbeit. Wir sind sehr zufrieden. Vielen Dank 👍", rating: 5 },
-    { name: "Rhina Pross", time: "vor 11 Monaten", text: "Die Terminabsprache verlief sehr angenehm und mein Wunsch nach einem früheren Termin wurde berücksichtigt, sobald es möglich war. Das Team aus drei freundlichen und hilfsbereiten Mitarbeitern arbeitete zügig und setzte die rund 50 m Zaun am Hang sauber und zuverlässig um. Die Kommunikation mit Herrn Limani war stets lösungsorientiert und professionell.", rating: 4 },
+    { name: "Matthias Schnepf", time: "vor 2 Monaten", text: "Super nette Mitarbeiter und Chef. Machen Ihre Arbeiten sehr genau und professionell. Immer wieder gerne mit so einer super Firma. Haben uns einen Zaun machen lassen von 90 Metern – lief alles genau nach Plan!", rating: 5 },
+    { name: "Dieter Wolf", time: "vor 7 Monaten", text: "Die Firma erstellte um Teile unseres Vereinsgeländes einen 260 m Doppelstabmattenzaun in höchster Qualität incl. Rückbau und Entsorgung des alten Zauns. Der sehr faire Preis aus dem Angebot wurde trotz den unerwarteten Schwierigkeiten (teilweise unbekannte überwucherte Schwarzdecke, Wurzeln aus altem Baumbestand, …) eingehalten. Die Firma hielt alle zeitlichen Zusagen ein und stimmte jede Entscheidung mit uns ab. Tolle Kommunikation und fachgerechte Beratung. Wir können daher die Firma uneingeschränkt empfehlen.", rating: 5 },
+    { name: "Ralph K", time: "vor 7 Monaten", text: "Gute Firma, sehr zu empfehlen. Es wurden über 230 m Doppelstabmatten-Zaun nach Demontage des alten Zauns verbaut. Vom Angebot über Besprechungen vor Ort, der Durchführung bis zur Endabnahme alles schnell, akkurat und zur vollsten Zufriedenheit.", rating: 5 },
+    { name: "Michael K.", time: "vor 8 Monaten", text: "Unser Vorhaben, einen Doppelstabmattenzaun zu stellen wurde sehr schnell und unkompliziert umgesetzt. Sehr freundlicher Kontakt, fairer Preis und super Endergebnis. Ich kann die Firma Luan Allround Service uneingeschränkt weiterempfehlen!", rating: 5 },
+    { name: "Dennis Stoll", time: "vor 10 Monaten", text: "Die Firma ist nur zum empfehlen. Haben einen 18 Meter Zaun setzen lassen. Schnelle Terminvergabe, schnelles und sauberes Arbeiten. Top umgesetzt und super Qualität. Das 3-Mann-Team hat super zusammen gearbeitet. Jeder weiß was er zu tun hat.", rating: 5 },
+    { name: "Thomas Lindner", time: "vor 10 Monaten", text: "Einfach zusammengefasst: schnell, sauber, perfekt! Der Zaun, 35 m, wurde innerhalb von 5 Stunden gesetzt, sieht Top aus! Die Arbeiter waren sehr freundlich und höflich! Der Kontakt mit dem Chef, Herrn Limani, lief freundlich und kompetent! Danke für die schnelle Umsetzung👍😃 Das Team kann man qualitativ und preislich empfehlen!!!", rating: 5 },
+    { name: "Jana D", time: "vor 10 Monaten", text: "Schnelles Angebot erhalten, schnelle Terminvereinbarung. Alle Wünsche wurden erfüllt, schnelle, saubere und ordentliche Arbeit. Wir sind sehr zufrieden. Vielen Dank 👍", rating: 5 },
+    { name: "Rhina Pross", time: "vor 1 Jahr", text: "Die Terminabsprache verlief sehr angenehm und mein Wunsch nach einem früheren Termin wurde berücksichtigt, sobald es möglich war. Das Team aus drei freundlichen und hilfsbereiten Mitarbeitern arbeitete zügig und setzte die rund 50 m Zaun am Hang sauber und zuverlässig um. Die Kommunikation mit Herrn Limani war stets lösungsorientiert und professionell.", rating: 4 },
     { name: "Toni D'Agostino", time: "vor 1 Jahr", text: "Ein Super-Team! Vorab wird ein Vor-Ort-Termin vereinbart, um sich über die Situation einen Überblick zu verschaffen. Gleichzeitig wird man beraten, was besser gemacht werden kann. Am Einbautag wird alles sauber, präzise und mit Erfahrung eingebaut. Mit dem Ergebnis bin ich sehr zufrieden und kann die Firma sehr empfehlen!", rating: 5 },
-    { name: "Vincenzo P", time: "vor 8 Monaten", text: "Super kompetente Jungs, die wissen was sie machen. Von Anfang bis Ende TOP!!! Nur zu Empfehlen!", rating: 5 },
+    { name: "Vincenzo P", time: "vor 9 Monaten", text: "Super kompetente Jungs, die wissen was sie machen. Von Anfang bis Ende TOP!!! Nur zu Empfehlen!", rating: 5 },
     { name: "Tanja M", time: "vor 1 Jahr", text: "Der Zaunbau bei meinem Vater hat super geklappt… tolle Arbeit, sehr gute Kommunikation. Wir danken dem ganzen Team und können die Firma nur weiterempfehlen.", rating: 5 },
-    { name: "Thomas Huber", time: "vor 6 Monaten", text: "Hochwertige Arbeitsleistung, einfache und freundliche Terminabstimmung. Absolut empfehlenswert!", rating: 5 },
+    { name: "Thomas Huber", time: "vor 7 Monaten", text: "Hochwertige Arbeitsleistung, einfache und freundliche Terminabstimmung. Absolut empfehlenswert!", rating: 5 },
     { name: "Gerhard Gerschner", time: "vor 1 Jahr", text: "Qualitativ sehr gute Arbeit. Super freundliches Team. Die Jungs wissen was sie tun. Immer hilfsbereit und sehr schnell. Wer einen Zaun braucht, sollte sich bei Luan Allround Service melden!!!", rating: 5 },
     { name: "Katrin Schindler", time: "vor 1 Jahr", text: "Sehr schnelle und sehr günstige Firma. Innerhalb weniger Tage wurde der Zaun gestellt. Super nette Leute. Absolut vertrauenswürdig. Kann ich jedem empfehlen!!!!!!!!", rating: 5 },
     { name: "Marcus Bräuning", time: "vor 1 Jahr", text: "Danke nochmals für eure gute Arbeit, obwohl es geregnet hat wie aus Eimern! Die Bäume habt ihr wieder top in Form geschnitten, wie es gewünscht war – echt klasse. Danke für eure schnelle Unterstützung und ihr seid ein tolles Team!", rating: 5 },
-    { name: "D. H.", time: "vor 8 Monaten", text: "Super netter Kontakt, super Arbeit! Vielen Dank!", rating: 5 },
-    { name: "UGI Performance", time: "vor 7 Monaten", text: "Super Kompetenz. Fixer Aufbau. Tolles Design. Vielen Dank. Nur weiter zu empfehlen – Top Qualität.", rating: 5 },
-    { name: "Johann Haas", time: "vor 8 Monaten", text: "Super Team, nur zu empfehlen 👍", rating: 5 },
-    { name: "Nuriamet Limani", time: "vor 6 Monaten", text: "Hervorragende Arbeit beim Zaunbau und Pflastern. Absolut zuverlässig und pünktlich!", rating: 5 },
-    { name: "Xhemail Asllani", time: "vor 10 Monaten", text: "Sehr gute Arbeit und freundliches Auftreten. Immer wieder gerne!", rating: 5 },
+    { name: "D. H.", time: "vor 9 Monaten", text: "Super netter Kontakt, super Arbeit! Vielen Dank!", rating: 5 },
+    { name: "UGI Performance", time: "vor 8 Monaten", text: "Super Kompetenz. Fixer Aufbau. Tolles Design. Vielen Dank. Nur weiter zu empfehlen – Top Qualität.", rating: 5 },
+    { name: "Johann Haas", time: "vor 9 Monaten", text: "Super Team, nur zu empfehlen 👍", rating: 5 },
+    { name: "Nuriamet Limani", time: "vor 7 Monaten", text: "Hervorragende Arbeit beim Zaunbau und Pflastern. Absolut zuverlässig und pünktlich!", rating: 5 },
+    { name: "Xhemail Asllani", time: "vor 11 Monaten", text: "Sehr gute Arbeit und freundliches Auftreten. Immer wieder gerne!", rating: 5 },
     { name: "Dennis Güttgemanns", time: "vor 1 Jahr", text: "Sehr gute Beratung und saubere Ausführung unseres Doppelstabmattenzauns. Absolute Empfehlung!", rating: 5 },
     { name: "Zülfi Koc", time: "vor 1 Jahr", text: "Hervorragende Qualität, saubere Montage unseres Zauns und super Service.", rating: 5 },
     { name: "Sebastian Morina", time: "vor 3 Jahren", text: "Sehr kompetente, zuverlässige sowie preiswerte Firma. Empfehlenswert, holt euch gerne mal ein Angebot rein und überzeugt euch selbst!", rating: 5 },
@@ -1165,7 +1166,7 @@ const servicesPageSchema = {
 const ServicesPage = () => (
   <>
     <SEOHead
-      title="Leistungen: Zaunbau, Pflasterarbeiten & Gartenpflege | Luan Allround Service"
+      title="Leistungen: Zaunbau, Pflasterarbeiten & Gartenpflege"
       description="Zaunbau, Pflasterarbeiten, Terrassenbau, Gartenpflege und Rasenpflege in Kuppenheim, Rastatt und Umgebung. Persönliche Beratung: 0176 47999118."
       keywords="Zaunbau Kuppenheim, Gartenpflege Kuppenheim, Rasenmähen Rastatt, Heckenschnitt Baden-Baden, Terrassenreinigung Karlsruhe, Pflasterarbeiten Kuppenheim, Hochdruckreinigung, Gartenbau Dienstleistungen"
       schema={servicesPageSchema}
@@ -1272,7 +1273,7 @@ const AboutPage = () => (
 
           <h3 className="text-2xl md:text-3xl font-serif text-earth-900 mb-4 md:mb-6 text-center">Handwerk mit Herz und regionaler Expertise</h3>
           <p className="leading-loose text-gray-600 mb-4 md:mb-6 text-sm md:text-base">
-            Als Ihr lokaler Landschaftsgärtner für den Raum Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und die umliegenden Gemeinden bringe ich Erfahrung, Zuverlässigkeit und ein Auge fürs Detail in jedes Projekt. Ob Gartenpflege, Zaunbau oder Reinigungsarbeiten – mein Ziel ist es, Ihre Außenbereiche in gepflegte und funktionale Wohlfühlorte zu verwandeln.
+            Als Ihr lokaler Landschaftsgärtner für den Raum Kuppenheim, Rastatt, Baden-Baden, Karlsruhe und die umliegenden Gemeinden (Anfahrt bis ca. 150 km um Kuppenheim nach Absprache) bringe ich Erfahrung, Zuverlässigkeit und ein Auge fürs Detail in jedes Projekt. Ob Gartenpflege, Zaunbau oder Reinigungsarbeiten – mein Ziel ist es, Ihre Außenbereiche in gepflegte und funktionale Wohlfühlorte zu verwandeln.
           </p>
           <p className="leading-loose text-gray-600 mb-4 md:mb-6 text-sm md:text-base">
             Wir verstehen, dass jeder Garten einzigartig ist. Deshalb setzen wir auf eine persönliche Beratung und maßgeschneiderte Konzepte, die genau auf Ihre Wünsche und die Gegebenheiten vor Ort abgestimmt sind. Wir verbinden traditionelle Handwerkskunst mit modernen Techniken, um nachhaltige und ästhetisch ansprechende Ergebnisse zu schaffen, an denen Sie lange Freude haben werden.
@@ -1318,7 +1319,7 @@ const ContactPage = () => (
   <>
     <SEOHead
       title="Kontakt & unverbindliches Angebot | Luan Allround Service"
-      description="Kontaktieren Sie Luan Allround Service für ein unverbindliches Angebot. Telefon: 0176 47999118. Beratung zu Garten-, Zaun- und Pflasterarbeiten in Kuppenheim und Umgebung."
+      description="Kontaktieren Sie Luan Allround Service für ein unverbindliches Angebot. Telefon: 0176 47999118. Beratung zu Garten-, Zaun- und Pflasterarbeiten in Kuppenheim."
       canonical="https://luan-allround-service.de/kontakt"
     />
     <PageHeader
@@ -1401,8 +1402,8 @@ const ContactPage = () => (
 const BlogListPage = () => (
   <>
     <SEOHead
-      title="Garten-Ratgeber & Blog – Tipps vom Profi | Luan Allround Service Kuppenheim"
-      description="Ratgeber zu Gartenpflege, Zaunbau, Pflasterarbeiten und Terrassenbau von Luan Allround Service in Kuppenheim und Umgebung. Praktische Anleitungen und Planungshinweise."
+      title="Garten-Ratgeber & Blog | Luan Allround Service"
+      description="Ratgeber zu Gartenpflege, Zaunbau, Pflasterarbeiten und Terrassenbau von Luan Allround Service in Kuppenheim. Praktische Anleitungen und Planungshinweise."
       keywords="Gartenpflege Tipps, Zaunbau Ratgeber, Gartenbau Blog, Landschaftsbau Tipps Kuppenheim, Rasen pflegen, Hecke schneiden Anleitung, Garten Ratgeber Baden-Württemberg"
     />
     <PageHeader
@@ -1486,7 +1487,7 @@ const BlogPostPage = () => {
   return (
     <>
       <SEOHead
-        title={`${post.title} – Gartenbau Blog | Luan Allround Service`}
+        title={post.title}
         description={post.excerpt}
         keywords={`${post.title}, Gartenbau Kuppenheim, Landschaftsbau Tipps, ${post.slug}`}
         ogImage={`https://luan-allround-service.de${post.image}`}
@@ -1771,7 +1772,7 @@ const FullGalleryPage = () => {
   return (
     <>
       <SEOHead
-        title="Galerie: Zaunbau, Pflasterarbeiten & Gartengestaltung | Luan Allround Service"
+        title="Galerie: Zaunbau & Gartengestaltung | Luan Allround Service"
         description="Bildergalerie mit Außenanlagen von Luan Allround Service: Zaunbau, Pflasterarbeiten, Terrassenbau und Gartenpflege in Kuppenheim und Umgebung."
         canonical="https://luan-allround-service.de/galerie"
       />

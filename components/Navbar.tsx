@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from './SmartLink';
 import { Menu, X, Phone, Leaf, FileText } from 'lucide-react';
 import { NavigationLinks } from '../types';
 

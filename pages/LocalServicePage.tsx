@@ -1,8 +1,9 @@
 import React, { useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/SmartLink';
 import SEOHead from '../components/SEOHead';
 import { CheckCircle, Phone, MapPin, ArrowRight, HelpCircle } from 'lucide-react';
-import { getServiceBySlug } from '../data/services';
+import { getServiceBySlug, services as allServices } from '../data/services';
 import { getLocationBySlug, locations } from '../data/locations';
 
 interface LocalServicePageProps {
@@ -10,7 +11,6 @@ interface LocalServicePageProps {
     city?: string;
 }
 
-const coreServices = ['zaunbau', 'pflasterarbeiten', 'terrassenbau', 'gartenpflege'];
 
 const LocalServicePage: React.FC<LocalServicePageProps> = ({ service: propService, city: propCity }) => {
     const params = useParams();
@@ -50,8 +50,8 @@ const LocalServicePage: React.FC<LocalServicePageProps> = ({ service: propServic
 
     const title = `${formattedService} ${formattedCity} | Luan Allround Service`;
     const description = serviceData
-        ? `${serviceData.description} in ${formattedCity}. Persönliche Beratung und unverbindliches Angebot: 0176 47999118.`
-        : `${formattedService} in ${formattedCity}: Luan Allround Service. Persönliche Beratung und unverbindliches Angebot: 0176 47999118.`;
+        ? `${serviceData.description} in ${formattedCity}. Beratung und unverbindliches Angebot: 0176 47999118.`
+        : `${formattedService} in ${formattedCity}: Luan Allround Service. Beratung und unverbindliches Angebot: 0176 47999118.`;
 
     const cityFaq = {
         question: `Arbeitet Luan Allround Service auch in ${formattedCity}?`,
@@ -94,8 +94,8 @@ const LocalServicePage: React.FC<LocalServicePageProps> = ({ service: propServic
         ]
     };
 
-    const otherServices = coreServices.filter((item) => item !== service);
-    const otherCities = locations.filter((item) => item.slug !== citySlug).slice(0, 3);
+    const otherServices = allServices.map((item) => item.slug).filter((item) => item !== service);
+    const otherCities = locations.filter((item) => item.slug !== citySlug);
 
     return (
         <>
@@ -218,17 +218,27 @@ const LocalServicePage: React.FC<LocalServicePageProps> = ({ service: propServic
                                     {serviceData?.description ||
                                         `${formattedService} in ${formattedCity}.`}
                                 </p>
-                                <p className="text-gray-600 text-sm leading-relaxed mt-3">
-                                    Die Abstimmung erfolgt persönlich vor Ort. Dabei werden Fläche,
-                                    Untergrund und Nutzung geprüft.
-                                </p>
                             </div>
+
+                            {locationData?.services && locationData.services.length > 0 && (
+                                <div className="border-t border-gray-100 pt-6">
+                                    <h3 className="font-bold text-gray-900 mb-3">Leistungen in {formattedCity}</h3>
+                                    <ul className="space-y-2 text-sm text-gray-600">
+                                        {locationData.services.map((item) => (
+                                            <li key={item} className="flex items-start">
+                                                <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5 shrink-0" />
+                                                {item}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
 
                             {locationData?.landmarks && locationData.landmarks.length > 0 && (
                                 <div className="border-t border-gray-100 pt-6">
                                     <h3 className="font-bold text-gray-900 mb-3">Häufige Einsatzorte</h3>
                                     <ul className="space-y-2 text-sm text-gray-600">
-                                        {locationData.landmarks.slice(0, 4).map((landmark) => (
+                                        {locationData.landmarks.map((landmark) => (
                                             <li key={landmark} className="flex items-start">
                                                 <MapPin className="w-4 h-4 text-gold-500 mr-2 mt-0.5 shrink-0" />
                                                 {landmark}
